@@ -33,6 +33,10 @@ services:
     ports:
       # Solo accesible desde nginx en el propio VPS (no expuesto a internet)
       - "127.0.0.1:8000:8000"
+    volumes:
+      # Imágenes subidas desde el panel admin: persisten entre rebuilds
+      - uploads:/app/uploads
 
 volumes:
   pgdata:
+  uploads:
