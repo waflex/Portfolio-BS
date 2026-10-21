@@ -467,28 +467,18 @@ def _item_flowables(
             ]
         )
     )
-    # El encabezado nunca debe quedar solo al final de una página.
-    head_block: list = [header]
+    # Mantener el bloque completo junto evita cortes feos entre páginas.
+    block: list = [header]
     if meta_left:
-        head_block.append(Paragraph(_inline(meta_left), styles["item_meta"]))
+        block.append(Paragraph(_inline(meta_left), styles["item_meta"]))
     if item.stack:
-        head_block.append(Paragraph(_inline(item.stack), styles["stack"]))
+        block.append(Paragraph(_inline(item.stack), styles["stack"]))
+    for paragraph in item.paragraphs:
+        block.append(Paragraph(_inline(paragraph), styles["body"]))
+    for bullet in item.bullets:
+        block.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
 
-    paragraphs = list(item.paragraphs)
-    bullets = list(item.bullets)
-    if paragraphs:
-        head_block.append(Paragraph(_inline(paragraphs.pop(0)), styles["body"]))
-    elif bullets:
-        head_block.append(
-            Paragraph(_inline(bullets.pop(0)), styles["bullet"], bulletText="•")
-        )
-    flowables.append(KeepTogether(head_block))
-
-    for paragraph in paragraphs:
-        flowables.append(Paragraph(_inline(paragraph), styles["body"]))
-    for bullet in bullets:
-        flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
-
+    flowables.append(KeepTogether(block))
     flowables.append(Spacer(1, 5))
     return flowables
 
