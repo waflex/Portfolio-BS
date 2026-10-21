@@ -28,28 +28,11 @@ Internet → Cloudflare (proxy + TLS) → VPS :443 (Origin Certificate)
 En PuTTY, conectado como `waflex`:
 
 ```bash
-# Docker Engine + Compose plugin
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-  | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-sudo apt-get update
-sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo usermod -aG docker waflex
-
-# pnpm mediante corepack
-sudo corepack enable
-corepack prepare pnpm@9 --activate
-
-# Directorio del sitio
-sudo mkdir -p /var/www/jrtdev.cl
-sudo chown -R waflex:www-data /var/www/jrtdev.cl
-sudo chmod 755 /var/www/jrtdev.cl
+sudo bash ~/portfolio/deploy/bootstrap.sh
 ```
+
+El script instala Docker Engine + Compose plugin, agrega `waflex` al grupo
+`docker`, habilita `pnpm` con `corepack` y crea `/var/www/jrtdev.cl`.
 
 > Cierra la sesión SSH y vuelve a entrar para que el grupo `docker` tome efecto:
 > ```bash
