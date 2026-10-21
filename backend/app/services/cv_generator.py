@@ -486,30 +486,35 @@ def _item_flowables(
 def _section_flowables(
     section: Section, styles: dict[str, ParagraphStyle], width: float
 ) -> list:
-    flowables: list = [
+    head = [
         Paragraph(escape(section.title.upper()), styles["section"]),
         HRFlowable(
             width="100%", thickness=0.7, color=RULE,
             spaceBefore=1, spaceAfter=4,
         ),
     ]
+    body: list = []
 
     for paragraph in section.paragraphs:
-        flowables.append(Paragraph(_inline(paragraph), styles["body"]))
+        body.append(Paragraph(_inline(paragraph), styles["body"]))
 
     if section.rows:
-        flowables.append(KeepTogether(_table_flowable(section, styles, width)))
-        flowables.append(Spacer(1, 4))
+        body.append(KeepTogether(_table_flowable(section, styles, width)))
+        body.append(Spacer(1, 4))
 
     for item in section.items:
-        flowables.extend(_item_flowables(item, styles, width))
+        body.extend(_item_flowables(item, styles, width))
 
     for bullet in section.bullets:
-        flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
+        body.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
     if section.bullets:
-        flowables.append(Spacer(1, 4))
+        body.append(Spacer(1, 4))
 
-    return flowables
+    # El título nunca debe quedar solo al final de una página.
+    if not body:
+        return [KeepTogether(head)]
+    first = body.pop(0)
+    return [KeepTogether(head + [first])] + body
 
 
 class _NumberedCanvas(pdfcanvas.Canvas):
