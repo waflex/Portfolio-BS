@@ -36,6 +36,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import (
     BaseDocTemplate,
+    CondPageBreak,
     Frame,
     HRFlowable,
     KeepTogether,
@@ -510,11 +511,7 @@ def _section_flowables(
     if section.bullets:
         body.append(Spacer(1, 4))
 
-    # El título nunca debe quedar solo al final de una página.
-    if not body:
-        return [KeepTogether(head)]
-    first = body.pop(0)
-    return [KeepTogether(head + [first])] + body
+    return head + body
 
 
 class _NumberedCanvas(pdfcanvas.Canvas):
@@ -604,6 +601,9 @@ def render_cv(data: CVData, lang: str) -> bytes:
 
     for section in data.sections:
         story.append(Spacer(1, 6))
+        # Si queda muy poco espacio, mejor empezar la sección en la página
+        # siguiente que dejar el título huérfano al pie.
+        story.append(CondPageBreak(60))
         story.extend(_section_flowables(section, styles, width))
 
     # Un spacer final que no cabe crea una página en blanco.

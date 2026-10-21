@@ -107,7 +107,28 @@ Y desde el navegador:
 - https://jrtdev.cl/en/
 - https://jrtdev.cl/testimonials
 - https://jrtdev.cl/admin
+- https://jrtdev.cl/api/cv?lang=es (descarga PDF)
+- https://jrtdev.cl/api/cv?lang=en (descarga PDF)
 - https://foundry.jrtdev.cl (debe seguir funcionando)
+
+## 6. CV en PDF dinámico
+
+El CV se genera al vuelo con ReportLab:
+
+- Endpoint: `GET /api/cv?lang=es|en` (responde `application/pdf` con `Content-Disposition: attachment`).
+- Fuente editable: `backend/cv/es.md` y `backend/cv/en.md`.
+- Respaldo: `backend/cv/fallback/es.pdf` y `backend/cv/fallback/en.pdf`.
+- Si el Markdown no parsea o falla el render, la API devuelve el PDF de respaldo con las cabeceras `X-CV-Source: fallback` y `X-CV-Fallback: 1`.
+- Si la API está caída, nginx sirve el PDF estático (`/assets/files/CVJRES.pdf` o `CVJREN.pdf`) mediante `error_page` para `/api/cv`.
+- La imagen del backend instala `fonts-liberation` para el diseño del PDF.
+
+Para cambiar el CV: edita el Markdown, ejecuta `./deploy.sh` y verifica:
+
+```bash
+docker exec jrtdev-testimonials-api python -m pytest tests/test_cv.py -q
+curl -sI 'https://jrtdev.cl/api/cv?lang=es'
+curl -sI 'https://jrtdev.cl/api/cv?lang=en'
+```
 
 ## Notas
 
