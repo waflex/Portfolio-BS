@@ -79,10 +79,14 @@ docker exec jrtdev-testimonials-api python seed.py \
 
 # ── 4. Frontend (build estático con la API disponible) ───────────────────────
 cd "$REPO_DIR"
-if command -v pnpm >/dev/null 2>&1; then
+if command -v corepack >/dev/null 2>&1; then
+  # pnpm 9 no soporta el pnpm-workspace.yaml actual (allowBuilds)
+  PNPM=(corepack pnpm@10)
+elif command -v pnpm >/dev/null 2>&1; then
   PNPM=(pnpm)
 else
-  PNPM=(corepack pnpm@10)
+  echo "ERROR: no hay pnpm ni corepack instalados" >&2
+  exit 1
 fi
 
 log "Instalando dependencias del frontend"
