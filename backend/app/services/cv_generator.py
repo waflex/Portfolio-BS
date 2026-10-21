@@ -283,8 +283,8 @@ def _styles() -> dict[str, ParagraphStyle]:
             keepWithNext=1,
         ),
         "body": ParagraphStyle(
-            "cv-body", fontName=FONT_REG, fontSize=8.9, leading=12.2,
-            textColor=INK, spaceAfter=4,
+            "cv-body", fontName=FONT_REG, fontSize=8.9, leading=12.0,
+            textColor=INK, spaceAfter=3.5,
         ),
         "item_title": ParagraphStyle(
             "cv-item-title", fontName=FONT_BOLD, fontSize=10, leading=12,
@@ -340,7 +340,9 @@ def _inline(text: str) -> str:
     return value
 
 
-def _contact_paragraph(contact: list[str], style: ParagraphStyle) -> Paragraph:
+def _contact_paragraphs(
+    contact: list[str], style: ParagraphStyle
+) -> list[Paragraph]:
     parts: list[str] = []
     for entry in contact:
         entry = entry.strip()
@@ -365,10 +367,17 @@ def _contact_paragraph(contact: list[str], style: ParagraphStyle) -> Paragraph:
             )
         else:
             parts.append(_inline(entry))
-    return Paragraph(
-        ' <font color="#A9B7B1">·</font> '.join(parts),
-        style,
-    )
+
+    if not parts:
+        return []
+
+    separator = ' <font color="#A9B7B1">·</font> '
+    # Primera línea: datos directos. Segunda: perfiles y enlaces.
+    split_at = 4 if len(parts) > 4 else len(parts)
+    lines = [parts[:split_at], parts[split_at:]]
+    return [
+        Paragraph(separator.join(line), style) for line in lines if line
+    ]
 
 
 # ── Render ───────────────────────────────────────────────────────────────────
@@ -407,8 +416,8 @@ def _table_flowable(section: Section, styles: dict[str, ParagraphStyle], width: 
             [
                 ("BACKGROUND", (0, 0), (-1, 0), SOFT),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.4),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
                 ("LINEBELOW", (0, 0), (-1, -1), 0.35, RULE),
@@ -464,7 +473,7 @@ def _item_flowables(
     for bullet in item.bullets:
         flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
 
-    flowables.append(Spacer(1, 7))
+    flowables.append(Spacer(1, 5))
     return flowables
 
 
@@ -475,7 +484,7 @@ def _section_flowables(
         Paragraph(escape(section.title.upper()), styles["section"]),
         HRFlowable(
             width="100%", thickness=0.7, color=RULE,
-            spaceBefore=1, spaceAfter=6,
+            spaceBefore=1, spaceAfter=5,
         ),
     ]
 
@@ -484,7 +493,7 @@ def _section_flowables(
 
     if section.rows:
         flowables.append(_table_flowable(section, styles, width))
-        flowables.append(Spacer(1, 8))
+        flowables.append(Spacer(1, 6))
 
     for item in section.items:
         flowables.extend(_item_flowables(item, styles, width))
@@ -492,7 +501,7 @@ def _section_flowables(
     for bullet in section.bullets:
         flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
     if section.bullets:
-        flowables.append(Spacer(1, 8))
+        flowables.append(Spacer(1, 6))
 
     return flowables
 
@@ -576,14 +585,14 @@ def render_cv(data: CVData, lang: str) -> bytes:
     if data.role:
         story.append(Paragraph(escape(data.role.upper()), styles["role"]))
     if data.contact:
-        story.append(_contact_paragraph(data.contact, styles["contact"]))
-    story.append(Spacer(1, 8))
+        story.extend(_contact_paragraphs(data.contact, styles["contact"]))
+    story.append(Spacer(1, 7))
     story.append(
         HRFlowable(width="100%", thickness=1.4, color=ACCENT, spaceAfter=2)
     )
 
     for section in data.sections:
-        story.append(Spacer(1, 9))
+        story.append(Spacer(1, 7))
         story.extend(_section_flowables(section, styles, width))
 
     footer_left = f"{data.name}  ·  jrtdev.cl"
