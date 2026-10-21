@@ -595,6 +595,10 @@ def render_cv(data: CVData, lang: str) -> bytes:
         story.append(Spacer(1, 7))
         story.extend(_section_flowables(section, styles, width))
 
+    # Un spacer final que no cabe crea una página en blanco.
+    while story and isinstance(story[-1], Spacer):
+        story.pop()
+
     footer_left = f"{data.name}  ·  jrtdev.cl"
     page_format = (
         "Página {page} de {total}" if lang == "es" else "Page {page} of {total}"
