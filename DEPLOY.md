@@ -112,5 +112,5 @@ Y desde el navegador:
 ## Notas
 
 - `docker-compose.yml` publica la API solo en `127.0.0.1:8000` y no expone PostgreSQL. Nginx es el único punto de entrada.
-- Foundry escucha en `0.0.0.0:30000`, por lo que sigue accesible directo por IP:30000. Si quieres cerrarlo, hay que cambiar su configuración para que escuche en `127.0.0.1` y dejarlo solo detrás de nginx.
-- Los archivos subidos desde el admin viven dentro del contenedor (`/app/uploads`). Si quieres que sobrevivan a reconstrucciones, conviene añadir un volumen en `docker-compose.yml`.
+- Foundry escucha en `*:30000`, pero ese puerto no es accesible desde internet (ufw/firewall del proveedor); solo se llega por `foundry.jrtdev.cl` a través de nginx. Verificado con un escaneo externo.
+- Las imágenes subidas desde el panel admin se guardan en el volumen Docker `backend_uploads` (`/app/uploads`), por lo que persisten entre rebuilds y redeploys.
