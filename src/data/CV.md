@@ -31,6 +31,19 @@ Desarrollador Fullstack con más de 2 años de experiencia en entornos productiv
 ---
 
 ## Experiencia Profesional
+### Soporte TI
+***Instituto Profesional de Chile | IPCHILE*** — La Serena, Chile | Actualidad
+-Ejecución de mantenimiento preventivo y correctivo de equipos computacionales, incluyendo diagnóstico y resolución de fallas de hardware y software.
+
+-Preparación, configuración y habilitación de laboratorios de informática para actividades académicas.
+
+-Gestión y seguimiento de tickets de soporte técnico, atendiendo incidencias y requerimientos de usuarios.
+
+-Mantenimiento y resolución de incidencias en impresoras y periféricos.
+
+-Instalación, configuración y puesta en marcha de sistemas de audio para eventos institucionales.
+
+-Apoyo técnico en la habilitación y continuidad operativa de los recursos tecnológicos de la sede.
 
 ### Administrador Web / Especialista Moodle
 **Preuniversitario Impulso Educa** — Remoto | 2025

@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.database import init_db
-from app.routers import testimonials, admin, content, admin_content, contact
+from app.routers import testimonials, admin, content, admin_content, contact, cv
 
 
 @asynccontextmanager
@@ -38,6 +38,7 @@ app.include_router(admin.router)
 app.include_router(content.router)
 app.include_router(admin_content.router)
 app.include_router(contact.router)
+app.include_router(cv.router)
 
 # Servir archivos subidos (imágenes)
 UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "..", "uploads")

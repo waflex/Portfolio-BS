@@ -66,7 +66,7 @@ const navLinks = [
 
     <!-- CTA -->
     <a
-      href={lang === "es" ? "/assets/files/CVJRES.pdf" : "/assets/files/CVJREN.pdf"}
+      href={lang === "es" ? "/api/cv?lang=es" : "/api/cv?lang=en"}
       download
       class="hidden md:flex items-center gap-2 px-5 py-2 rounded-full border-2 text-sm font-semibold font-body
              transition-all duration-200 hover:scale-105"
@@ -120,7 +120,7 @@ const navLinks = [
         {lang === "es" ? "🌐 English" : "🌐 Español"}
       </a>
       <a
-        href={lang === "es" ? "/assets/files/CVJRES.pdf" : "/assets/files/CVJREN.pdf"}
+        href={lang === "es" ? "/api/cv?lang=es" : "/api/cv?lang=en"}
         download
         class="py-3 px-4 rounded-xl text-sm font-semibold font-body text-center mt-2"
         style="background: var(--accent); color: #000;"
