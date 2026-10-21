@@ -569,7 +569,7 @@ def render_cv(data: CVData, lang: str) -> bytes:
         rightMargin=40,
         topMargin=38,
         bottomMargin=40,
-        title=f"{data.name} — Curriculum Vitae",
+        title=f"{data.name} - Curriculum Vitae",
         author=data.name,
         subject=data.role or "Curriculum Vitae",
         creator="jrtdev.cl",
