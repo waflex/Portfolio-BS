@@ -46,6 +46,14 @@ async def test_cv_endpoint_returns_pdf(client):
 
 
 @pytest.mark.asyncio
+async def test_cv_endpoint_head(client):
+    response = await client.head("/api/cv?lang=en")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("application/pdf")
+    assert response.headers["x-cv-source"] == "generated"
+
+
+@pytest.mark.asyncio
 async def test_cv_endpoint_rejects_unknown_lang(client):
     response = await client.get("/api/cv?lang=fr")
     assert response.status_code == 422

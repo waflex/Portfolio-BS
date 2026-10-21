@@ -53,3 +53,13 @@ async def download_cv(
                 "X-CV-Fallback": "1",
             },
         )
+
+
+@router.head("", include_in_schema=False)
+async def download_cv_head(
+    lang: Literal["es", "en"] = Query("es", description="Idioma del CV"),
+):
+    """HEAD para monitoreo: mismas cabeceras, sin cuerpo."""
+    response = await download_cv(lang)
+    response.body = b""
+    return response
