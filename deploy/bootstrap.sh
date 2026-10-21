@@ -56,7 +56,7 @@ if command -v pnpm >/dev/null 2>&1; then
 else
   echo "==> Habilitando pnpm con corepack"
   corepack enable
-  corepack prepare pnpm@9 --activate || true
+  corepack prepare pnpm@10 --activate || true
 fi
 
 # ── Directorio web ───────────────────────────────────────────────────────────

@@ -82,7 +82,7 @@ cd "$REPO_DIR"
 if command -v pnpm >/dev/null 2>&1; then
   PNPM=(pnpm)
 else
-  PNPM=(corepack pnpm@9)
+  PNPM=(corepack pnpm@10)
 fi
 
 log "Instalando dependencias del frontend"
