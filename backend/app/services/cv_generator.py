@@ -283,8 +283,8 @@ def _styles() -> dict[str, ParagraphStyle]:
             keepWithNext=1,
         ),
         "body": ParagraphStyle(
-            "cv-body", fontName=FONT_REG, fontSize=8.9, leading=12.0,
-            textColor=INK, spaceAfter=3.5,
+            "cv-body", fontName=FONT_REG, fontSize=8.9, leading=11.8,
+            textColor=INK, spaceAfter=3.2,
         ),
         "item_title": ParagraphStyle(
             "cv-item-title", fontName=FONT_BOLD, fontSize=10, leading=12,
@@ -303,7 +303,7 @@ def _styles() -> dict[str, ParagraphStyle]:
             textColor=ACCENT_DARK, spaceAfter=3,
         ),
         "bullet": ParagraphStyle(
-            "cv-bullet", fontName=FONT_REG, fontSize=8.8, leading=11.6,
+            "cv-bullet", fontName=FONT_REG, fontSize=8.8, leading=11.4,
             textColor=INK, leftIndent=11, bulletIndent=0,
             bulletFontName=FONT_REG, bulletFontSize=8.8, spaceAfter=0.2,
         ),
@@ -420,8 +420,8 @@ def _table_flowable(section: Section, styles: dict[str, ParagraphStyle], width: 
     )
     commands = [
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.2),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ("LINEBELOW", (0, 0), (-1, -1), 0.35, RULE),
@@ -479,7 +479,7 @@ def _item_flowables(
         block.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
 
     flowables.append(KeepTogether(block))
-    flowables.append(Spacer(1, 5))
+    flowables.append(Spacer(1, 4))
     return flowables
 
 
@@ -490,7 +490,7 @@ def _section_flowables(
         Paragraph(escape(section.title.upper()), styles["section"]),
         HRFlowable(
             width="100%", thickness=0.7, color=RULE,
-            spaceBefore=1, spaceAfter=5,
+            spaceBefore=1, spaceAfter=4,
         ),
     ]
 
@@ -498,8 +498,8 @@ def _section_flowables(
         flowables.append(Paragraph(_inline(paragraph), styles["body"]))
 
     if section.rows:
-        flowables.append(_table_flowable(section, styles, width))
-        flowables.append(Spacer(1, 6))
+        flowables.append(KeepTogether(_table_flowable(section, styles, width)))
+        flowables.append(Spacer(1, 4))
 
     for item in section.items:
         flowables.extend(_item_flowables(item, styles, width))
@@ -507,7 +507,7 @@ def _section_flowables(
     for bullet in section.bullets:
         flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
     if section.bullets:
-        flowables.append(Spacer(1, 6))
+        flowables.append(Spacer(1, 4))
 
     return flowables
 
@@ -598,7 +598,7 @@ def render_cv(data: CVData, lang: str) -> bytes:
     )
 
     for section in data.sections:
-        story.append(Spacer(1, 7))
+        story.append(Spacer(1, 6))
         story.extend(_section_flowables(section, styles, width))
 
     # Un spacer final que no cabe crea una página en blanco.
