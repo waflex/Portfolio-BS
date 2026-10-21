@@ -38,6 +38,4 @@ skills-lock.json
 __pycache__/
 *.pyc
 
-# Scripts de deploy local
-deploy.sh
 /backend/.env.example

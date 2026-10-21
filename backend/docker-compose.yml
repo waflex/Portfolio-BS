@@ -9,15 +9,19 @@ services:
       POSTGRES_DB: testimonials_db
     volumes:
       - pgdata:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testimonials -d testimonials_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
   api:
     build: .
     container_name: jrtdev-testimonials-api
     restart: unless-stopped
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
@@ -27,7 +31,8 @@ services:
       SMTP_PASS: ${SMTP_PASS}
       CONTACT_EMAIL: ${CONTACT_EMAIL}
     ports:
-      - "8000:8000"
+      # Solo accesible desde nginx en el propio VPS (no expuesto a internet)
+      - "127.0.0.1:8000:8000"
 
 volumes:
   pgdata:
