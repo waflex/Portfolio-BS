@@ -303,9 +303,9 @@ def _styles() -> dict[str, ParagraphStyle]:
             textColor=ACCENT_DARK, spaceAfter=3,
         ),
         "bullet": ParagraphStyle(
-            "cv-bullet", fontName=FONT_REG, fontSize=8.8, leading=11.7,
+            "cv-bullet", fontName=FONT_REG, fontSize=8.8, leading=11.6,
             textColor=INK, leftIndent=11, bulletIndent=0,
-            bulletFontName=FONT_REG, bulletFontSize=8.8, spaceAfter=0.5,
+            bulletFontName=FONT_REG, bulletFontSize=8.8, spaceAfter=0.2,
         ),
         "table_head": ParagraphStyle(
             "cv-table-head", fontName=FONT_BOLD, fontSize=7.6, leading=9.5,
@@ -392,6 +392,10 @@ def _table_flowable(section: Section, styles: dict[str, ParagraphStyle], width: 
 
     if columns == 2:
         widths = [width * 0.20, width * 0.80]
+        # Las tablas de dos columnas (habilidades, idiomas) no necesitan
+        # cabecera: la primera columna ya actúa como etiqueta.
+        if len(rows) > 1:
+            rows = rows[1:]
     elif columns == 3:
         widths = [width * 0.13, width * 0.40, width * 0.47]
     else:
@@ -401,7 +405,7 @@ def _table_flowable(section: Section, styles: dict[str, ParagraphStyle], width: 
     for row_index, row in enumerate(rows):
         cells = []
         for col_index, cell in enumerate(row):
-            if row_index == 0:
+            if columns == 3 and row_index == 0:
                 style = styles["table_head"]
             elif col_index == 0:
                 style = styles["table_label"]
@@ -410,21 +414,24 @@ def _table_flowable(section: Section, styles: dict[str, ParagraphStyle], width: 
             cells.append(Paragraph(_inline(cell), style))
         data.append(cells)
 
-    table = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
-    table.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (-1, 0), SOFT),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 3.4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.4),
-                ("LEFTPADDING", (0, 0), (-1, -1), 6),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("LINEBELOW", (0, 0), (-1, -1), 0.35, RULE),
-                ("LINEBELOW", (0, 0), (-1, 0), 0.8, ACCENT),
-            ]
-        )
+    table = Table(
+        data, colWidths=widths, repeatRows=1 if columns == 3 else 0,
+        hAlign="LEFT",
     )
+    commands = [
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.2),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.35, RULE),
+    ]
+    if columns == 3:
+        commands += [
+            ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+            ("LINEBELOW", (0, 0), (-1, 0), 0.8, ACCENT),
+        ]
+    table.setStyle(TableStyle(commands))
     return table
 
 
@@ -460,17 +467,26 @@ def _item_flowables(
             ]
         )
     )
-    flowables.append(header)
+    # El encabezado nunca debe quedar solo al final de una página.
+    head_block: list = [header]
     if meta_left:
-        flowables.append(Paragraph(_inline(meta_left), styles["item_meta"]))
-
+        head_block.append(Paragraph(_inline(meta_left), styles["item_meta"]))
     if item.stack:
-        flowables.append(Paragraph(_inline(item.stack), styles["stack"]))
+        head_block.append(Paragraph(_inline(item.stack), styles["stack"]))
 
-    for paragraph in item.paragraphs:
+    paragraphs = list(item.paragraphs)
+    bullets = list(item.bullets)
+    if paragraphs:
+        head_block.append(Paragraph(_inline(paragraphs.pop(0)), styles["body"]))
+    elif bullets:
+        head_block.append(
+            Paragraph(_inline(bullets.pop(0)), styles["bullet"], bulletText="•")
+        )
+    flowables.append(KeepTogether(head_block))
+
+    for paragraph in paragraphs:
         flowables.append(Paragraph(_inline(paragraph), styles["body"]))
-
-    for bullet in item.bullets:
+    for bullet in bullets:
         flowables.append(Paragraph(_inline(bullet), styles["bullet"], bulletText="•"))
 
     flowables.append(Spacer(1, 5))
