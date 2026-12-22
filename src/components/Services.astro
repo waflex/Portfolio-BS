@@ -1,0 +1,26 @@
+---
+const { lang } = Astro.props;
+const es = lang === "es";
+const services = es ? [
+  ["Desarrollo web y automatización", "Creamos sitios y aplicaciones que conectan tus formularios, datos y reportes para evitar el ingreso repetido de información."],
+  ["Soporte y consultoría TI", "Diagnosticamos fallas, asistimos a tu equipo y te ayudamos a priorizar mejoras en equipos y redes."],
+  ["Infraestructura Linux", "Configuramos servidores, supervisamos el uso de recursos y automatizamos tareas de mantenimiento."]
+] : [
+  ["Web development and automation", "We build sites and apps that connect forms, data and reports to reduce repetitive data entry."],
+  ["IT support and consulting", "We troubleshoot issues, assist your team and help prioritize hardware and network upgrades."],
+  ["Linux infrastructure", "We configure servers, monitor resource usage and automate maintenance tasks."]
+];
+---
+<section id="services" class="container mx-auto px-6 lg:px-10 py-24">
+  <p class="section-label mb-3">{es ? "Servicios" : "Services"}</p>
+  <h2 class="section-title text-4xl mb-8">{es ? "Somos" : "We are"} JRT Dev</h2>
+  <div class="grid gap-5 lg:grid-cols-3">
+    {services.map(([title, body]) => (
+      <article class="card-glass p-6">
+        <h3 class="font-bold text-white text-lg mb-3">{title}</h3>
+        <p class="text-gray-300 leading-relaxed">{body}</p>
+      </article>
+    ))}
+  </div>
+  <a class="btn-accent-pill mt-8" href="#contact">{es ? "Cuéntanos qué necesitas" : "Tell us what you need"}</a>
+</section>

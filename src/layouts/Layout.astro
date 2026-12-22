@@ -14,7 +14,11 @@ const {
 
 import "../styles/global.css";
 
-const canonicalUrl = lang === "es" ? "https://jrtdev.cl" : `https://jrtdev.cl/${lang}/`;
+const admin = Astro.url.pathname.startsWith("/admin");
+const page = Astro.url.pathname.includes("/testimonials") ? "testimonials/" : "";
+const spanish = "https://jrtdev.cl/" + page;
+const english = "https://jrtdev.cl/en/" + page;
+const canonicalUrl = admin ? "https://jrtdev.cl/admin/" : lang === "es" ? spanish : english;
 const ogUrl = canonicalUrl;
 ---
 
@@ -30,15 +34,16 @@ const ogUrl = canonicalUrl;
     />
     <meta name="author" content="Jonathan Rojas" />
 
-    <!-- hreflang -->
-    <link rel="alternate" hreflang="es" href="https://jrtdev.cl/" />
-    <link rel="alternate" hreflang="en" href="https://jrtdev.cl/en/" />
-    <link rel="alternate" hreflang="x-default" href="https://jrtdev.cl/" />
+    {admin ? <meta name="robots" content="noindex" /> : <>
+    <link rel="alternate" hreflang="es" href={spanish} />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="x-default" href={spanish} />
+    </>}
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/assets/img/Favicon.svg" />
+    <meta property="og:image" content="https://jrtdev.cl/assets/img/jrtdev.png" />
     <meta property="og:url" content={ogUrl} />
     <meta property="og:type" content="website" />
 
@@ -46,10 +51,10 @@ const ogUrl = canonicalUrl;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/assets/img/Favicon.svg" />
+    <meta name="twitter:image" content="https://jrtdev.cl/assets/img/jrtdev.png" />
 
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/Favicon.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/Favicon.svg?v=2" />
 
     <title>{title}</title>
 
@@ -76,7 +81,7 @@ const ogUrl = canonicalUrl;
         "url": "https://jrtdev.cl",
         "jobTitle": "Ingeniero Informático | Desarrollador Full Stack",
         "sameAs": [
-          "https://www.linkedin.com/in/jonathan-rojas-532b9a146/",
+          "https://www.linkedin.com/in/jonathanrojast/",
           "https://github.com/waflex"
         ]
       }

@@ -1,5 +1,6 @@
 ---
 import { workHistory as fallbackWork } from '../data/workHistory';
+import englishFallback from "../data/work.en.json";
 import { fetchFromAPI } from "../lib/api";
 import { useTranslation } from "../i18n";
 
@@ -7,7 +8,23 @@ const { lang = "es" } = Astro.props;
 const t = useTranslation(lang);
 
 const apiEndpoint = "/api/work-history" + (lang !== "es" ? "?lang=" + lang : "");
-const workHistory = await fetchFromAPI(apiEndpoint, fallbackWork);
+const jobs = await fetchFromAPI(apiEndpoint, lang === "en" ? englishFallback : fallbackWork);
+const workHistory = [...jobs].sort((a, b) =>
+  Number(/ipchile|profesional de chile/i.test(b.company)) -
+  Number(/ipchile|profesional de chile/i.test(a.company))
+);
+if (jobs === fallbackWork || jobs === englishFallback) {
+  const es = lang === "es";
+  workHistory.unshift({
+    title: es ? "Soporte TI" : "IT Support",
+    company: "Instituto Profesional de Chile (IPCHILE)",
+    period: es ? "Actualidad" : "Present",
+    description: es ? "Soporte a usuarios y mantenimiento de equipos en La Serena." : "User support and equipment maintenance in La Serena.",
+    achievements: es ? ["Preparación de laboratorios para clases.", "Diagnóstico de fallas y seguimiento de tickets."] :
+      ["Prepared computer labs for classes.", "Diagnosed faults and tracked support tickets."],
+    technologies: []
+  });
+}
 ---
 
 <section id="work" class="py-24" style="background: var(--bg-dark);">

@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://jonathanrangel.cl/sitemap.xml
+Sitemap: https://jrtdev.cl/sitemap.xml

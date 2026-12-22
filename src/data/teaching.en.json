@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Lecturer",
+    "company": "Professional Institutes",
+    "period": "2023 - Present",
+    "description": "Teaching computer science and web development courses focused on modern technologies and agile methodologies.",
+    "sort_order": 0,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "Node.js",
+        "icon": "devicon-nodejs-plain",
+        "color": "text-green-500"
+      },
+      {
+        "name": "php",
+        "icon": "devicon-php-plain",
+        "color": "text-purple-400"
+      },
+      {
+        "name": "MySQL",
+        "icon": "devicon-mysql-plain",
+        "color": "text-blue-500"
+      }
+    ],
+    "activities": [
+      "Developed teaching material adapted to current market needs",
+      "Taught at educational institutions such as IPCHILE, AIEP and Valle Central",
+      "Applied project-based teaching methodologies",
+      "Provided one-on-one mentoring for students on their final projects"
+    ]
+  },
+  {
+    "title": "Web Administrator / Moodle Specialist",
+    "company": "Preuniversitario Impulso Educa",
+    "period": "2025",
+    "description": "Set up and configured the Moodle educational platform from scratch.",
+    "sort_order": 1,
+    "technologies": [
+      {
+        "name": "Moodle",
+        "icon": "fab fa-leanpub",
+        "color": "text-orange-500"
+      },
+      {
+        "name": "PHP",
+        "icon": "devicon-php-plain",
+        "color": "text-purple-400"
+      },
+      {
+        "name": "MySQL",
+        "icon": "devicon-mysql-plain",
+        "color": "text-blue-500"
+      }
+    ],
+    "activities": [
+      "Developed custom PHP modules that extended Moodle's native features",
+      "Trained staff on the platform, achieving full adoption without external support",
+      "Advised the leadership team on technology strategy and digital process improvements"
+    ]
+  }
+]

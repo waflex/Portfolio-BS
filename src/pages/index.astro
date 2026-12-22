@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import Credentials from "../components/Credentials.astro";
+import Services from "../components/Services.astro";
 import Hero from "../components/Hero.astro";
 import Stats from "../components/Stats.astro";
 import About from "../components/About.astro";
@@ -28,9 +30,11 @@ const t = useTranslation(lang);
     <Hero lang={lang} />
     <Stats lang={lang} />
     <About lang={lang} />
-    <Projects lang={lang} />
     <WorkHistory lang={lang} />
+    <Credentials lang={lang} />
     <Teaching lang={lang} />
+    <Services lang={lang} />
+    <Projects lang={lang} />
     <TestimonialsSection lang={lang} />
     <Contact lang={lang} />
   </main>

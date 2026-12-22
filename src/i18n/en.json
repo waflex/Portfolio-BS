@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Jonathan Rojas | Full Stack Developer & Teacher",
-    "description": "Professional portfolio of Jonathan Rojas, Computer Engineer and Full Stack Developer. Specialized in JavaScript, React, and technology solutions.",
+    "title": "Jonathan Rojas | IT support and web development · JRT Dev",
+    "description": "Jonathan Rojas, IT support and web development in La Serena. Experience, CV and JRT Dev services in automation, consulting and Linux infrastructure.",
     "keywords": "Jonathan Rojas, Portfolio, Full Stack Developer, Computer Engineer, JavaScript, React, Node.js, Chile",
     "author": "Jonathan Rojas",
     "lang_label": "Language"
@@ -15,15 +15,16 @@
     "testimonials": "Testimonials",
     "contact": "Contact",
     "download_cv": "Download CV",
-    "menu_label": "Open menu"
+    "menu_label": "Open menu",
+    "services": "Services"
   },
   "hero": {
-    "label": "FULL STACK DEVELOPER & TEACHER",
+    "label": "IT SUPPORT · WEB DEVELOPMENT",
     "first_name": "JONATHAN",
     "last_name": "ROJAS",
-    "description": "Computer Engineer with experience in custom web development, process automation, and technology teaching. Specialized in JavaScript, React, and REST architectures.",
-    "cta_contact": "Contact Me",
-    "cta_projects": "View Projects",
+    "description": "I support students and faculty at IPCHILE. I also build web applications and automate repetitive tasks for teams.",
+    "cta_contact": "View experience and CV",
+    "cta_projects": "Explore JRT Dev services",
     "years_label": "Years of",
     "experience_label": "Experience",
     "rating_label": "Client Rating"
@@ -37,11 +38,11 @@
   },
   "about": {
     "label": "About Me",
-    "title_line1": "Computer Engineer,",
-    "title_line2": "Developer",
-    "title_line3": "& Teacher",
-    "p1": "I'm a computer engineer with over 4 years of experience in custom technology solutions, focused on process automation and operational efficiency improvement.",
-    "p2": "I currently teach at <strong class=\"text-white\">AIEP</strong> and <strong class=\"text-white\">IPCHILE</strong>, and as a freelance Full Stack Developer I specialize in <strong class=\"text-white\">JavaScript</strong> and <strong class=\"text-white\">REST APIs</strong>, building robust applications for various sectors.",
+    "title_line1": "Computer engineer",
+    "title_line2": "IT support",
+    "title_line3": "and web development",
+    "p1": "At IPCHILE I prepare computer labs, troubleshoot hardware and software and follow up on support tickets.",
+    "p2": "I also build custom applications for schools and small businesses. I bring that experience into the classroom as a computing instructor at AIEP and IPCHILE.",
     "cta_work": "Let's work together",
     "download_cv": "Download CV",
     "years_badge": "Years of Experience",
@@ -49,7 +50,7 @@
   },
   "projects": {
     "label": "PORTFOLIO",
-    "title": "My Projects",
+    "title": "Case studies and projects",
     "description": "Real solutions developed for clients and personal projects.",
     "github_btn": "GitHub",
     "demo_btn": "Demo",
@@ -58,7 +59,7 @@
   "work": {
     "label": "CAREER",
     "title": "Work Experience",
-    "description": "Over 8 years building technology solutions across different environments.",
+    "description": "Support, infrastructure and software development.",
     "achievements_title": "Key Achievements"
   },
   "teaching": {
@@ -79,10 +80,10 @@
   "contact": {
     "label": "LET'S TALK",
     "title": "Get in Touch",
-    "description": "Have a project in mind? Let's talk and find the best solution together.",
+    "description": "Tell us what you need for your website, workflows or infrastructure.",
     "info_title": "Contact Information",
     "email_label": "Email",
-    "form_title": "Send me a Message",
+    "form_title": "Write to us",
     "name_label": "Full name",
     "name_placeholder": "Your name",
     "email_label2": "Email address",
@@ -94,7 +95,7 @@
     "submit_text": "Send Message",
     "sending_text": "Sending...",
     "success_text": "✓ Message sent successfully. I'll get back to you soon!",
-    "error_text": "✗ There was an error. Please try again.",
+    "error_text": "Unable to send. Email us at",
     "cv_es": "CV in Spanish",
     "cv_en": "CV in English"
   },

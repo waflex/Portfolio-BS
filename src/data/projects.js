@@ -84,7 +84,7 @@ export const projects = [
     description:
       "Herramienta de administración de sistemas para VPS Linux, diseñada para asistir en la ejecución de tareas, manejo del sistema y visualización en tiempo real del uso de recursos (CPU, RAM, Disco). Incluye instalación de servidores de juegos, administración de servicios, gestión de crons y utilidades para la administración completa de un servidor Linux.",
     image: "",
-    github: "https://github.com/waflex/Server_Admin",
+    github: "",
     demo: "",
     technologies: [
       {
@@ -145,7 +145,7 @@ export const projects = [
       "Generador de encuentros de D&D 5e con inteligencia artificial. El Dungeon Master selecciona temática (mazmorra, bosque, inframundo, etc.) y condiciones ambientales (oscuridad, tormenta, anti-magia, etc.), y la app usa IA (Gemini / OpenRouter) para sugerir monstruos coherentes con el contexto. Cada monstruo se resuelve contra la API de Open5e mostrando su stat block completo. Ideal para agilizar la preparación de sesiones de juego.",
     image: "",
     github: "https://github.com/waflex/el-tablero",
-    demo: "https://el-tablero-guwcfbqwg-waflexs-projects.vercel.app",
+    demo: "",
     technologies: [
       {
         name: "React",
