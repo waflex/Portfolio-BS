@@ -72,16 +72,6 @@ docker exec jrtdev-testimonials-api python migrate.py \
   && ok "Migraciones aplicadas" \
   || warn "migrate.py falló (puede que ya estuvieran aplicadas)"
 
-log "Seed de contenido (español)"
-docker exec jrtdev-testimonials-api python seed.py \
-  && ok "Seed ES aplicado" \
-  || warn "seed.py falló (puede que ya hubiera datos)"
-
-log "Seed de contenido (inglés)"
-docker exec jrtdev-testimonials-api python seed_en.py \
-  && ok "Seed EN aplicado" \
-  || warn "seed_en.py falló (puede que ya hubiera datos)"
-
 # ── 4. Frontend (build estático con la API disponible) ───────────────────────
 cd "$REPO_DIR"
 if command -v corepack >/dev/null 2>&1; then
@@ -98,7 +88,7 @@ log "Instalando dependencias del frontend"
 "${PNPM[@]}" install --frozen-lockfile
 
 log "Compilando frontend"
-"${PNPM[@]}" build
+REQUIRE_CONTENT_API=1 "${PNPM[@]}" build
 
 # ── 5. Publicar sitio estático ───────────────────────────────────────────────
 log "Publicando en $WWW_DIR"

@@ -5,13 +5,13 @@
 - contacto@jrtdev.cl
 - +56 9 3074 4391
 - La Serena, Chile
-- https://www.jrtdev.cl
+- https://jrtdev.cl
 - GitHub: https://github.com/waflex
 - LinkedIn: https://www.linkedin.com/in/jonathanrojast/
 
 ## Resumen Profesional
 
-Desarrollador Full Stack con más de 2 años de experiencia en entornos productivos y más de 5 años en operaciones TI, especializado en aplicaciones web con React, Node.js, PHP, MongoDB y MySQL. Historial comprobado entregando plataformas internas y soluciones a medida para instituciones educativas y pymes, con foco en automatización, escalabilidad y mantenibilidad. Docente activo en educación superior, con sólidas habilidades de comunicación técnica y trabajo en equipos ágiles. Disponibilidad inmediata.
+Desarrollador Full Stack con más de 2 años de experiencia en entornos productivos y más de 5 años en operaciones TI, especializado en aplicaciones web con React, Node.js, PHP, MongoDB y MySQL. Historial comprobado entregando plataformas internas y soluciones a medida para instituciones educativas y pymes, con foco en automatización, escalabilidad y mantenibilidad. Docente activo en educación superior, con sólidas habilidades de comunicación técnica y trabajo en equipos ágiles.
 
 ## Habilidades Técnicas
 
@@ -103,8 +103,10 @@ Bot para Discord orientado a campañas de rol de mesa (TTRPG), con comandos de d
 
 ## Certificaciones
 
+- **Microsoft Applied Skills** — Administración de Active Directory Domain Services (AD DS) — Diciembre 2026
+
 - **JavaScript Essentials 1** — 40 horas — Octubre 2025 (Cisco Networking Academy)
-- **IT Essentials** — 40 horas — Marzo 2025 (Cisco Networking Academy)
+- **IT Essentials 8** — 40 horas — Marzo 2025 (Cisco Networking Academy)
 - **Diplomado en Docencia para la Educación Superior** — 88 horas (AIEP / Instituto Profesional Valle Central)
 
 ## Idiomas

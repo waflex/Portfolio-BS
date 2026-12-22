@@ -13,8 +13,11 @@ export async function fetchFromAPI(endpoint, fallback) {
     const url = SERVER_API + endpoint;
     const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
+    const rows = await res.json();
+    if (!Array.isArray(rows)) throw new Error("Invalid content: " + endpoint);
+    return rows;
   } catch (err) {
+    if (process.env.REQUIRE_CONTENT_API === "1") throw err;
     console.warn("[api] No se pudo conectar con " + endpoint + " — usando fallback");
     return fallback;
   }

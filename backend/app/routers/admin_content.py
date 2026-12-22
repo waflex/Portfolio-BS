@@ -59,7 +59,7 @@ async def update_project(project_id: UUID, payload: ProjectUpdate, db: AsyncSess
         raise not_found("Proyecto")
 
     for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(project, field, value)
+        setattr(project, field, (value or "") if field == "github" else value)
 
     await db.commit()
     await db.refresh(project)

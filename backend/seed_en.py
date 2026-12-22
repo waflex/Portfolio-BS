@@ -72,7 +72,7 @@ PROJECTS_EN = [
         "title": "Server Admin",
         "description": "System administration tool for Linux VPS servers.",
         "image": None,
-        "github": "https://github.com/waflex/Server_Admin",
+        "github": "",
         "demo": None,
         "sort_order": 3,
         "technologies": [
@@ -101,7 +101,7 @@ PROJECTS_EN = [
         "description": "AI-powered D&D 5e encounter generator.",
         "image": None,
         "github": "https://github.com/waflex/el-tablero",
-        "demo": "https://el-tablero-guwcfbqwg-waflexs-projects.vercel.app",
+        "demo": "",
         "sort_order": 5,
         "technologies": [
             {"name": "React", "icon": "devicon-react-original", "color": "text-cyan-400"},
@@ -157,7 +157,7 @@ WORK_EN = [
     {
         "title": "Freelance Full Stack Developer",
         "company": "Independent Projects",
-        "period": "2018 - Present",
+        "period": "2019 - Present",
         "description": "Web application and management system development for various clients.",
         "sort_order": 1,
         "technologies": [

@@ -88,8 +88,8 @@ El script hace, en orden:
 2. `git pull` de `main`.
 3. `docker compose build api && docker compose up -d`.
 4. Espera `GET /api/health`.
-5. `migrate.py` y `seed.py` (idempotentes).
-6. `pnpm install --frozen-lockfile && pnpm build` (con la API arriba, para que el contenido venga de la BD).
+5. `migrate.py`. La publicación no inserta ejemplos. En instalaciones nuevas, carga el contenido desde el admin antes de publicar.
+6. `pnpm install --frozen-lockfile && REQUIRE_CONTENT_API=1 pnpm build` (con la API arriba, para que el contenido venga de la BD).
 7. Publica `dist/` en `/var/www/jrtdev.cl`.
 
 ## 5. Verificación
