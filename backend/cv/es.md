@@ -1,6 +1,6 @@
 # Jonathan Rojas Troncoso
 
-**Desarrollador Full Stack**
+**Ingeniero en Informática**
 
 - contacto@jrtdev.cl
 - +56 9 3074 4391
@@ -11,26 +11,28 @@
 
 ## Resumen Profesional
 
-Desarrollador Full Stack con más de 2 años de experiencia en entornos productivos y más de 5 años en operaciones TI, especializado en aplicaciones web con React, Node.js, PHP, MongoDB y MySQL. Historial comprobado entregando plataformas internas y soluciones a medida para instituciones educativas y pymes, con foco en automatización, escalabilidad y mantenibilidad. Docente activo en educación superior, con sólidas habilidades de comunicación técnica y trabajo en equipos ágiles.
+Ingeniero en Informática con más de cinco años de experiencia en soporte técnico e infraestructura TI, administración de servicios Microsoft, redes y atención de usuarios. Experiencia complementaria en desarrollo web full stack, automatización, administración de servidores Linux y docencia en educación superior. Credencial Microsoft Applied Skills en administración de AD DS. Disponibilidad para incorporarse dos semanas después de aceptar una oferta.
 
 ## Habilidades Técnicas
 
 | Área | Tecnologías |
 |---|---|
+| Soporte TI | Windows, Microsoft 365, MFA, impresoras, diagnóstico de hardware y software, Clonezilla |
+| Redes e infraestructura | TCP/IP, DNS, DHCP, Wi-Fi, cableado, Linux, Docker, Nginx |
 | Frontend | React.js, HTML5, CSS3, JavaScript ES6+, Astro, Handlebars |
 | Backend | Node.js, Express.js, PHP, Python |
-| Bases de datos | MongoDB, MySQL |
-| Cloud y plataformas | Microsoft Azure (App Services, Identity), Moodle (administración y desarrollo de módulos) |
+| Bases de datos | MongoDB, MySQL, PostgreSQL |
+| Cloud y plataformas | Microsoft Azure (App Services, Identity), AD DS (credencial práctica), Moodle (administración y desarrollo de módulos) |
 | Herramientas | Git, GitHub, Postman, Figma, Visual Studio Code, Freshdesk, Jira |
 | Prácticas | APIs REST, Agile/Scrum, diseño responsivo, automatización de procesos |
 
 ## Experiencia Profesional
 
 ### Soporte TI
-**Instituto Profesional de Chile (IPCHILE)** — La Serena, Chile | Actualidad
+**Instituto Profesional de Chile (IPCHILE)** — La Serena, Chile | Agosto 2026–Actualidad
 - Ejecución de mantenimiento preventivo y correctivo de equipos computacionales, incluyendo diagnóstico y resolución de fallas de hardware y software.
 - Preparación, configuración y habilitación de laboratorios de informática para actividades académicas.
-- Gestión y seguimiento de tickets de soporte técnico, atendiendo incidencias y requerimientos de usuarios.
+- Gestión y seguimiento de tickets en un entorno de atención con SLA/KPI; apoyo en incidencias de acceso a Microsoft 365 y MFA, con escalamiento al equipo central cuando corresponde.
 - Mantenimiento y resolución de incidencias en impresoras y periféricos.
 - Instalación, configuración y puesta en marcha de sistemas de audio para eventos institucionales.
 - Apoyo técnico en la habilitación y continuidad operativa de los recursos tecnológicos de la sede.
@@ -49,7 +51,7 @@ Desarrollador Full Stack con más de 2 años de experiencia en entornos producti
 - Desarrolló herramientas internas en Node.js para automatizar procesos administrativos, reduciendo la carga operativa del equipo.
 - Administró la plataforma Moodle y servicios cloud en Microsoft Azure (App Services, gestión de identidades).
 - Optimizó los flujos de soporte técnico mediante Freshdesk, mejorando los tiempos de respuesta a incidencias.
-- Capacitó a más de 50 docentes y administrativos en herramientas tecnológicas institucionales, apoyando la transformación digital de la sede.
+- Capacitó a más de 50 docentes y administrativos en herramientas tecnológicas institucionales; supervisó a un practicante durante cada verano.
 
 ### Desarrollador Full Stack Freelance
 **Proyectos Independientes** — La Serena, Chile | 2019–Actualidad
@@ -70,24 +72,24 @@ Desarrollador Full Stack con más de 2 años de experiencia en entornos producti
 ## Proyectos Seleccionados
 
 ### Server Admin
-**Stack:** React, NestJS, Bash, Linux
+**Stack:** React, Vite, Node.js, Express, Linux
 
-Herramienta de administración de sistemas creada para un VPS Linux, diseñada para asistir en la ejecución de tareas, manejo del sistema y visualización en tiempo real del uso de recursos (CPU, RAM, disco). Incluye funciones de instalación de servidores de juegos, administración de servidores y servicios, gestión de crons y otras utilidades dedicadas a la administración completa de un servidor Linux. Creado en 2025 y mantenido activamente.
+Proyecto personal de administración de un VPS Linux sin acceder por SSH para las tareas habituales. Incluye gestión de usuarios, servicios, firewall UFW y visualización de recursos; exploró la instalación de servidores de juegos como prueba experimental.
 
 ### FichaVet
 **Stack:** MongoDB, Express, React, Node.js
 
-Plataforma de gestión académica y de fichas clínicas para programas de Medicina Veterinaria. Incluye módulos de registro de pacientes, seguimiento de estudiantes y generación de informes.
+Prototipo de plataforma de fichas clínicas para apoyar la enseñanza de Técnico en Veterinaria.
 
 ### App de Inventario
 **Stack:** Node.js, Handlebars, MySQL
 
-Sistema de control de activos institucionales con flujos de solicitudes internas por parte de funcionarios. Actualmente en uso en entorno real.
+Sistema de control de inventario y activos desarrollado para las necesidades internas de una institución educativa.
 
-### CK Decora
-**Stack:** Astro
+### Sitio web para pyme
+**Stack:** HTML, CSS, JavaScript
 
-Sitio web corporativo con foco en rendimiento (Lighthouse > 90), diseño responsivo y SEO básico.
+Desarrollo y publicación de un sitio web con diseño responsivo, configuración de dominio y correo.
 
 ### Bardopromedio Bot
 **Stack:** JavaScript, Discord.js
