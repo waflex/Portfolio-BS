@@ -1,26 +1,82 @@
 ---
-const { lang } = Astro.props;
+const { lang = "es" } = Astro.props;
 const es = lang === "es";
 const services = es ? [
-  ["Desarrollo web y automatización", "Creamos sitios y aplicaciones que conectan tus formularios, datos y reportes para evitar el ingreso repetido de información."],
-  ["Soporte y consultoría TI", "Diagnosticamos fallas, asistimos a tu equipo y te ayudamos a priorizar mejoras en equipos y redes."],
-  ["Infraestructura Linux", "Configuramos servidores, supervisamos el uso de recursos y automatizamos tareas de mantenimiento."]
+  {
+    icon: "fas fa-code",
+    title: "Desarrollo web y automatización",
+    description: "Creamos sitios y aplicaciones que conectan tus formularios, datos y reportes para reducir el trabajo repetitivo.",
+    examples: ["Sitios web y aplicaciones", "Integraciones y automatización", "Mantenimiento y mejoras"],
+  },
+  {
+    icon: "fas fa-headset",
+    title: "Soporte y consultoría TI",
+    description: "Diagnosticamos fallas, asistimos a tu equipo y te ayudamos a priorizar mejoras en equipos y redes.",
+    examples: ["Diagnóstico y soporte", "Redes y conectividad", "Asesoría tecnológica"],
+  },
+  {
+    icon: "fas fa-server",
+    title: "Infraestructura y servidores",
+    description: "Configuramos servidores Linux, supervisamos el uso de recursos y automatizamos tareas de mantenimiento.",
+    examples: ["Configuración de VPS", "Publicación de aplicaciones", "Respaldos y mantenimiento"],
+  }
 ] : [
-  ["Web development and automation", "We build sites and apps that connect forms, data and reports to reduce repetitive data entry."],
-  ["IT support and consulting", "We troubleshoot issues, assist your team and help prioritize hardware and network upgrades."],
-  ["Linux infrastructure", "We configure servers, monitor resource usage and automate maintenance tasks."]
+  {
+    icon: "fas fa-code",
+    title: "Web development and automation",
+    description: "We build sites and applications that connect forms, data and reports to reduce repetitive work.",
+    examples: ["Websites and applications", "Integrations and automation", "Maintenance and improvements"],
+  },
+  {
+    icon: "fas fa-headset",
+    title: "IT support and consulting",
+    description: "We troubleshoot issues, assist your team and help prioritize hardware and network upgrades.",
+    examples: ["Troubleshooting and support", "Networks and connectivity", "Technology consulting"],
+  },
+  {
+    icon: "fas fa-server",
+    title: "Infrastructure and servers",
+    description: "We configure Linux servers, monitor resource usage and automate maintenance tasks.",
+    examples: ["VPS configuration", "Application deployment", "Backups and maintenance"],
+  }
 ];
 ---
-<section id="services" class="container mx-auto px-6 lg:px-10 py-24">
-  <p class="section-label mb-3">{es ? "Servicios" : "Services"}</p>
-  <h2 class="section-title text-4xl mb-8">{es ? "Somos" : "We are"} JRT Dev</h2>
+<section id="services" aria-labelledby="services-title" class="container mx-auto px-6 lg:px-10 py-20 lg:py-24">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+    <div>
+      <p class="section-label mb-3">{es ? "Servicios · JRT Dev" : "Services · JRT Dev"}</p>
+      <h2 id="services-title" class="section-title text-3xl lg:text-4xl">{es ? "Tecnología para resolver lo que necesitas" : "Technology for the problems you need to solve"}</h2>
+    </div>
+    <p class="text-muted leading-relaxed md:max-w-sm">
+      {es ? "Desde una consulta puntual hasta un proyecto a medida. Definimos el alcance y buscamos una solución que tenga sentido para tu negocio." : "From a focused consultation to a custom project. We define the scope and look for a solution that makes sense for your business."}
+    </p>
+  </div>
   <div class="grid gap-5 lg:grid-cols-3">
-    {services.map(([title, body]) => (
-      <article class="card-glass p-6">
-        <h3 class="font-bold text-foreground text-lg mb-3">{title}</h3>
-        <p class="text-copy leading-relaxed">{body}</p>
+    {services.map((service, i) => (
+      <article class="card-glass service-card relative p-6 lg:p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+          <span class="service-icon" aria-hidden="true"><i class={service.icon}></i></span>
+          <span class="font-mono text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <h3 class="font-bold text-foreground text-xl mb-3">{service.title}</h3>
+        <p class="text-copy text-sm leading-relaxed mb-6">{service.description}</p>
+        <ul class="space-y-2 pt-4 mt-auto service-examples">
+          {service.examples.map(example => (
+            <li class="flex gap-2 items-start text-sm text-muted">
+              <i class="fas fa-check text-accent text-xs mt-1" aria-hidden="true"></i><span>{example}</span>
+            </li>
+          ))}
+        </ul>
       </article>
     ))}
   </div>
-  <a class="btn-accent-pill mt-8" href="#contact">{es ? "Cuéntanos qué necesitas" : "Tell us what you need"}</a>
+  <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-8">
+    <a class="btn-accent-pill" href="#contact">{es ? "Cuéntanos qué necesitas" : "Tell us what you need"} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="btn-outline-pill" href="#projects">{es ? "Conoce nuestros proyectos" : "Explore our projects"}</a>
+  </div>
 </section>
+<style>
+  .service-card { border-top: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .service-icon { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 1rem; font-size: 1.2rem; }
+  .service-examples { border-top: 1px solid var(--border); }
+</style>

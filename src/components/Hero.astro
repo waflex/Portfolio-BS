@@ -8,7 +8,7 @@ const t = useTranslation(lang);
 
 <section
   id="home"
-  class="min-h-screen flex items-center relative overflow-hidden pt-[70px]"
+  class="flex items-center relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-20"
   style="background-color: var(--bg-main);"
 >
   <!-- Glow de fondo sutil -->
@@ -18,7 +18,7 @@ const t = useTranslation(lang);
   ></div>
 
   <div class="container mx-auto px-6 lg:px-10 relative z-10 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[88vh] gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
 
       <!-- ── Texto ───────────────────────────────── -->
       <div class="lg:col-span-7 relative z-20">
@@ -31,7 +31,7 @@ const t = useTranslation(lang);
         <!-- Título gigante -->
         <h1
           class="font-display text-foreground uppercase leading-[0.88] mb-6 animate-fade-up stagger-2"
-          style="font-size: clamp(min(15vw, 64px), 10vw, 118px); letter-spacing: -2px;"
+          style="font-size: clamp(3.75rem, 7.4vw, 6.75rem); letter-spacing: -1px;"
         >
           {t("hero.first_name")}<br>
           <span style="color: var(--accent);">{t("hero.last_name")}</span>
@@ -39,15 +39,15 @@ const t = useTranslation(lang);
 
         <!-- Descripción -->
         <p
-          class="font-body text-muted text-base leading-relaxed mb-8 max-w-[480px] animate-fade-up stagger-3"
+          class="font-body text-muted text-base leading-relaxed mb-8 max-w-[560px] animate-fade-up stagger-3"
         >
           {t("hero.description")}
         </p>
 
         <!-- CTAs -->
         <div class="flex flex-wrap gap-4 animate-fade-up stagger-4">
-          <a href={lang !== "es" ? `/${lang}/#work` : "#work"} class="btn-accent-pill">
-            <span>{t("hero.cta_contact")}</span>
+          <a href={lang !== "es" ? `/${lang}/#services` : "#services"} class="btn-accent-pill">
+            <span>{t("hero.cta_projects")}</span>
             <div
               class="w-8 h-8 rounded-full flex items-center justify-center text-sm"
               style="background: color-mix(in srgb, var(--shadow-color) 30%, transparent);"
@@ -55,19 +55,18 @@ const t = useTranslation(lang);
               <i class="fas fa-arrow-right" style="color: var(--accent);"></i>
             </div>
           </a>
-          <a href={lang !== "es" ? `/${lang}/#services` : "#services"} class="btn-outline-pill">
-            {t("hero.cta_projects")}
+          <a href={lang !== "es" ? `/${lang}/#work` : "#work"} class="btn-outline-pill">
+            {t("hero.cta_contact")}
           </a>
         </div>
 
         <!-- Divisor -->
-        <div class="hero-line mt-16 mb-0"></div>
+        <div class="hero-line mt-10 mb-0"></div>
       </div>
 
       <!-- ── Foto ───────────────────────────────── -->
       <div
-        class="lg:col-span-5 relative z-10 flex justify-center
-               lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2"
+        class="lg:col-span-5 relative z-10 flex justify-center items-center p-3"
       >
         <!-- Glow detrás de la foto -->
         <div
@@ -80,13 +79,13 @@ const t = useTranslation(lang);
           alt="Jonathan Rojas"
           width={600}
           height={600}
-          class="relative w-full max-w-[420px] mx-auto drop-shadow-2xl rounded-2xl"
+          class="relative w-full max-w-[400px] mx-auto drop-shadow-2xl rounded-2xl"
           loading="eager"
         />
 
         <!-- Tarjeta de experiencia flotante -->
         <div
-          class="absolute bottom-10 -left-4 lg:-left-8 rounded-2xl px-5 py-4 animate-glow-pulse"
+          class="absolute bottom-8 left-0 lg:-left-3 rounded-2xl px-5 py-4 animate-glow-pulse"
           style="
             background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
             backdrop-filter: blur(12px);

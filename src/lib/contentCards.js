@@ -56,8 +56,8 @@ function projectCards(rows, lang, fallback) {
   });
   if (fallback) projects.sort((a, b) => a.order - b.order);
   return projects.map(project => {
-    const image = project.image ? `<div class="h-48 overflow-hidden relative"><img src="${escape(project.image)}" alt="${escape(project.title)}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div>` : "";
-    const meter = project.server && !image ? `<figure class="p-6 h-48 bg-surface-dark text-sm font-mono">
+    const image = project.image ? `<div class="aspect-video overflow-hidden relative"><img src="${escape(project.image)}" alt="${escape(project.title)}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div>` : "";
+    const meter = project.server && !image ? `<figure class="p-6 aspect-video flex flex-col justify-center bg-surface-dark text-sm font-mono">
       <figcaption class="mb-4 text-muted">${es ? "VPS · datos ficticios" : "VPS · sample data"}</figcaption>
       ${["CPU", "RAM", es ? "Disco" : "Disk"].map((label, i) => `<div class="flex items-center gap-3 mb-2"><span class="w-12">${label}</span><meter class="flex-1 min-w-0" aria-label="${label}" max="100" value="${[21,54,37][i]}"></meter><span>${[21,54,37][i]}%</span></div>`).join("")}
     </figure>` : "";
@@ -66,7 +66,7 @@ function projectCards(rows, lang, fallback) {
       <div class="flex flex-col flex-grow p-6">
         <h3 class="font-body font-bold text-lg text-foreground mb-2">${escape(project.title)}</h3>
         ${project.summary ? `<p class="mb-3 text-sm" style="color:var(--accent)">${escape(project.summary)}</p>` : ""}
-        <p class="font-body text-sm leading-relaxed mb-5" style="color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${escape(project.description)}</p>
+        <p class="font-body text-sm leading-relaxed mb-5" style="color:var(--text-muted);">${escape(project.description)}</p>
         <div class="flex flex-wrap gap-2 mb-6">${badges(project.technologies, true)}</div>
         <div class="flex gap-3 mt-auto">
           ${project.github ? `<a href="${escape(project.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn-ghost flex-1"><i class="fab fa-github" style="position:inherit;"></i><span>${escape(t("projects.github_btn"))}</span></a>` : ""}

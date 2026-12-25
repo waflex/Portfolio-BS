@@ -17,19 +17,19 @@ const rows = await fetchFromAPI(apiEndpoint, lang === "en" ? englishFallback : f
   <div class="container mx-auto px-6 lg:px-10">
 
     <!-- Header -->
-    <div class="text-center mb-16 animate-fade-up">
+    <div class="mb-10 animate-fade-up">
       <p class="section-label mb-3">{t("projects.label")}</p>
-      <div class="divider-accent mx-auto mb-5"></div>
+      <div class="divider-accent mb-5"></div>
       <h2 class="section-title text-3xl lg:text-4xl">
         {t("projects.title")}
       </h2>
-      <p class="font-body text-muted text-base mt-3 max-w-xl mx-auto">
+      <p class="font-body text-muted text-base mt-3 max-w-xl">
         {t("projects.description")}
       </p>
     </div>
 
     <!-- HTML inicial para SEO y respaldo; la API lo actualiza al cargar. -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-live-content="projects" data-lang={lang} set:html={renderContentCards("projects", rows, lang, rows === englishFallback || rows === fallbackProjects)}></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" data-live-content="projects" data-lang={lang} set:html={renderContentCards("projects", rows, lang, rows === englishFallback || rows === fallbackProjects)}></div>
 
     <div class="text-center mt-12">
       <a href="https://github.com/waflex" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">
