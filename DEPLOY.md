@@ -92,7 +92,7 @@ El script hace, en orden:
 6. `pnpm install --frozen-lockfile && REQUIRE_CONTENT_API=1 pnpm build` (con la API arriba, para que el contenido venga de la BD).
 7. Publica `dist/` en `/var/www/jrtdev.cl`.
 
-Antes de la primera publicación con estos cambios, comprueba desde el admin que la experiencia actual en IPCHILE esté registrada en español e inglés, junto al resto de contenido existente. El build de producción lee la base de datos real; no añade entradas de ejemplo si faltan. No es necesario resembrar ni borrar los datos.
+Antes de la primera publicación con estos cambios, comprueba desde el admin que la experiencia actual en IPCHILE esté registrada en español e inglés, junto al resto de contenido existente. El build de producción lee la base de datos real; no añade entradas de ejemplo si faltan. No es necesario resembrar ni borrar los datos. Después del primer despliegue con contenido dinámico, guardar en el admin se reflejará al cargar o volver a la pestaña del sitio, sin repetir el deploy. Proyectos, experiencia y docencia consultan su API pública sin caché; si falla la consulta se conserva el HTML inicial o el último resultado válido. Un build posterior actualiza el respaldo HTML y su contenido indexable.
 
 ## 5. Verificación
 

@@ -48,3 +48,28 @@ def test_nginx_cv_fallback_matches_api_fallback():
         assert (public / f"CV{suffix}-Jonathan Rojas Troncoso.md").read_bytes() == (
             canonical / f"{lang}.md"
         ).read_bytes()
+
+
+async def test_public_content_is_not_cached_and_updates_without_rebuild(client, admin_headers):
+    for endpoint, payload in (
+        ("projects", {"title": "Demo", "description": "Original"}),
+        ("work-history", {"title": "Soporte", "company": "Demo", "period": "2026", "description": "Original"}),
+        ("teaching", {"title": "Docencia", "company": "Demo", "period": "2026", "description": "Original"}),
+    ):
+        for lang in ("es", "en"):
+            url = "/api/" + endpoint
+            admin = "/api/admin/" + endpoint
+            created = await client.post(admin, headers=admin_headers, json={**payload, "lang": lang})
+            assert created.status_code == 201
+            item_id = created.json()["id"]
+            original = await client.get(url, params={"lang": lang})
+            assert original.headers["cache-control"] == "no-store"
+            assert [row["description"] for row in original.json()] == ["Original"]
+            updated = await client.put(f"{admin}/{item_id}", headers=admin_headers, json={"description": "Updated"})
+            assert updated.status_code == 200
+            fresh = await client.get(url, params={"lang": lang})
+            assert fresh.headers["cache-control"] == "no-store"
+            assert [row["description"] for row in fresh.json()] == ["Updated"]
+            disabled = await client.put(f"{admin}/{item_id}", headers=admin_headers, json={"active": False})
+            assert disabled.status_code == 200
+            assert (await client.get(url, params={"lang": lang})).json() == []

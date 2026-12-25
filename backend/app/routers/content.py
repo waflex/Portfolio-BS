@@ -1,6 +1,6 @@
 """Endpoints públicos de contenido (proyectos, experiencia, docencia)."""
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,10 +13,12 @@ router = APIRouter(prefix="/api", tags=["content"])
 
 @router.get("/projects", response_model=list[ProjectOut])
 async def list_projects(
+    response: Response,
     lang: str = Query("es", pattern=r"^(es|en)$"),
     db: AsyncSession = Depends(get_db),
 ):
     """Retorna proyectos activos ordenados por sort_order. Filtra por idioma."""
+    response.headers["Cache-Control"] = "no-store"
     result = await db.execute(
         select(Project)
         .where(Project.active == True, Project.lang == lang)
@@ -27,10 +29,12 @@ async def list_projects(
 
 @router.get("/work-history", response_model=list[WorkHistoryOut])
 async def list_work_history(
+    response: Response,
     lang: str = Query("es", pattern=r"^(es|en)$"),
     db: AsyncSession = Depends(get_db),
 ):
     """Retorna experiencia laboral activa. Filtra por idioma."""
+    response.headers["Cache-Control"] = "no-store"
     result = await db.execute(
         select(WorkHistory)
         .where(WorkHistory.active == True, WorkHistory.lang == lang)
@@ -41,10 +45,12 @@ async def list_work_history(
 
 @router.get("/teaching", response_model=list[TeachingHistoryOut])
 async def list_teaching(
+    response: Response,
     lang: str = Query("es", pattern=r"^(es|en)$"),
     db: AsyncSession = Depends(get_db),
 ):
     """Retorna docencia activa. Filtra por idioma."""
+    response.headers["Cache-Control"] = "no-store"
     result = await db.execute(
         select(TeachingHistory)
         .where(TeachingHistory.active == True, TeachingHistory.lang == lang)
