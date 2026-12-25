@@ -15,13 +15,13 @@ const t = useTranslation(lang);
       <h2 class="section-title text-3xl lg:text-4xl">
         {t("testimonials.title")}
       </h2>
-      <p class="font-body text-gray-400 text-base mt-3 max-w-xl mx-auto">
+      <p class="font-body text-muted text-base mt-3 max-w-xl mx-auto">
         {t("testimonials.description")}
       </p>
     </div>
 
     <!-- Grid de testimonios (se carga via JS) -->
-    <p id="review-average" class="text-center mb-6 text-white" hidden></p>
+    <p id="review-average" class="text-center mb-6 text-foreground" hidden></p>
     <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[200px]">
       <div class="col-span-full flex items-center justify-center">
         <div class="flex items-center gap-3 font-body text-sm" style="color: var(--text-muted);">
@@ -84,20 +84,20 @@ const t = useTranslation(lang);
           <div class="flex gap-0.5 mb-3">
             ${Array.from({ length: 5 }, (_, i) =>
               i < t.rating
-                ? '<i class="fas fa-star" style="color: #FFD700; font-size: 13px;"></i>'
-                : '<i class="far fa-star" style="color: #555; font-size: 13px;"></i>'
+                ? '<i class="fas fa-star" style="color: var(--rating); font-size: 13px;"></i>'
+                : '<i class="far fa-star" style="color: var(--rating-empty); font-size: 13px;"></i>'
             ).join("")}
           </div>
           <blockquote class="font-body text-sm leading-relaxed flex-grow mb-4" style="color: var(--text-gray);">
             &ldquo;${t.message}&rdquo;
           </blockquote>
           <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);">
-            <div class="w-10 h-10 rounded-full flex items-center justify-center text-black text-sm font-bold flex-shrink-0"
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-on-accent text-sm font-bold flex-shrink-0"
                  style="background: var(--accent);">
               ${t.name.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p class="font-body text-sm font-semibold text-white">${t.name}</p>
+              <p class="font-body text-sm font-semibold text-foreground">${t.name}</p>
               ${t.company ? `<p class="font-body text-xs" style="color: var(--text-muted);">${t.company}</p>` : ""}
             </div>
           </div>

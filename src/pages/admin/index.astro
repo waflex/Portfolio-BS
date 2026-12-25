@@ -4,18 +4,18 @@ import { API_BASE } from "../../lib/config";
 ---
 
 <Layout title="Admin - Dashboard | JRTdev">
-  <main class="min-h-screen pt-[70px]" style="background-color: #0a0a0a;">
+  <main class="min-h-screen pt-[70px]" style="background-color: var(--bg-main);">
     <div class="container mx-auto px-6 lg:px-10 py-12">
       <div id="app" data-api={API_BASE}>
 
         <!-- LOGIN -->
         <div id="login-view" class="max-w-sm mx-auto">
           <div class="card-glass p-8">
-            <h1 class="font-body font-bold text-white text-xl mb-2">Admin</h1>
+            <h1 class="font-body font-bold text-foreground text-xl mb-2">Admin</h1>
             <p class="font-body text-sm mb-6" style="color: var(--text-muted);">Ingresa tu contraseña para gestionar el portafolio.</p>
             <form id="login-form" class="space-y-4">
               <input type="password" id="login-password" placeholder="Contraseña" class="form-input" required />
-              <p id="login-error" class="font-body text-xs hidden" style="color: #ff2d55;">Contraseña incorrecta.</p>
+              <p id="login-error" class="font-body text-xs hidden" style="color: var(--error);">Contraseña incorrecta.</p>
               <button type="submit" id="login-btn" class="btn-accent-pill w-full justify-center">
                 <i class="fas fa-lock"></i> <span>Entrar</span>
               </button>
@@ -25,10 +25,10 @@ import { API_BASE } from "../../lib/config";
 
         <!-- DASHBOARD -->
         <div id="dashboard-view" class="hidden">
-          <p class="text-sm text-gray-300 mb-4">Guardar actualiza la base de datos. Proyectos, experiencia, docencia y testimonios se reflejan al recargar el sitio público, sin hacer deploy. El HTML inicial se actualiza en cada build.</p>
+          <p class="text-sm text-copy mb-4">Guardar actualiza la base de datos. Proyectos, experiencia, docencia y testimonios se reflejan al recargar el sitio público, sin hacer deploy. El HTML inicial se actualiza en cada build.</p>
           <!-- Header -->
           <div class="flex items-center justify-between mb-6">
-            <h1 class="font-body font-bold text-white text-2xl">Panel de Administración</h1>
+            <h1 class="font-body font-bold text-foreground text-2xl">Panel de Administración</h1>
             <button id="logout-btn" class="btn-outline-pill text-sm px-4 py-2">
               <i class="fas fa-sign-out-alt"></i> Salir
             </button>
@@ -45,7 +45,7 @@ import { API_BASE } from "../../lib/config";
           <!-- TAB: TESTIMONIALS -->
           <div id="tab-testimonials" class="tab-content">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="font-body font-bold text-white text-lg">Gestión de Testimonios</h2>
+              <h2 class="font-body font-bold text-foreground text-lg">Gestión de Testimonios</h2>
               <span class="font-body text-sm" style="color: var(--text-muted);" id="stats-summary">Cargando...</span>
             </div>
             <div class="flex flex-wrap gap-3 mb-6">
@@ -58,7 +58,7 @@ import { API_BASE } from "../../lib/config";
               <div class="overflow-x-auto">
                 <table class="w-full text-left admin-table">
                   <thead>
-                    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.03);">
+                    <tr style="border-bottom:1px solid var(--border);background:color-mix(in srgb, var(--text-gray) 3%, transparent);">
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Fecha</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Nombre</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Rating</th>
@@ -75,7 +75,7 @@ import { API_BASE } from "../../lib/config";
               </div>
             </div>
             <div class="card-glass p-6">
-              <h3 class="font-body font-bold text-white text-lg mb-4"><i class="fas fa-chart-pie"></i> Origen de contactos</h3>
+              <h3 class="font-body font-bold text-foreground text-lg mb-4"><i class="fas fa-chart-pie"></i> Origen de contactos</h3>
               <div id="source-metrics" class="grid grid-cols-2 md:grid-cols-4 gap-4">Cargando...</div>
             </div>
           </div>
@@ -83,14 +83,14 @@ import { API_BASE } from "../../lib/config";
           <!-- TAB: PROYECTOS -->
           <div id="tab-projects" class="tab-content hidden">
             <div class="flex items-center justify-between mb-6">
-              <h2 class="font-body font-bold text-white text-lg">Gestión de Proyectos</h2>
+              <h2 class="font-body font-bold text-foreground text-lg">Gestión de Proyectos</h2>
               <button id="btn-new-project" class="btn-accent-pill text-sm px-4 py-2"><i class="fas fa-plus"></i> Nuevo Proyecto</button>
             </div>
             <div class="card-glass overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left admin-table">
                   <thead>
-                    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.03);">
+                    <tr style="border-bottom:1px solid var(--border);background:color-mix(in srgb, var(--text-gray) 3%, transparent);">
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Orden</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Título</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Tecnologías</th>
@@ -111,14 +111,14 @@ import { API_BASE } from "../../lib/config";
           <!-- TAB: EXPERIENCIA -->
           <div id="tab-work" class="tab-content hidden">
             <div class="flex items-center justify-between mb-6">
-              <h2 class="font-body font-bold text-white text-lg">Gestión de Experiencia Laboral</h2>
+              <h2 class="font-body font-bold text-foreground text-lg">Gestión de Experiencia Laboral</h2>
               <button id="btn-new-work" class="btn-accent-pill text-sm px-4 py-2"><i class="fas fa-plus"></i> Nueva Experiencia</button>
             </div>
             <div class="card-glass overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left admin-table">
                   <thead>
-                    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.03);">
+                    <tr style="border-bottom:1px solid var(--border);background:color-mix(in srgb, var(--text-gray) 3%, transparent);">
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Orden</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Cargo</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Empresa</th>
@@ -139,14 +139,14 @@ import { API_BASE } from "../../lib/config";
           <!-- TAB: DOCENCIA -->
           <div id="tab-teaching" class="tab-content hidden">
             <div class="flex items-center justify-between mb-6">
-              <h2 class="font-body font-bold text-white text-lg">Gestión de Docencia</h2>
+              <h2 class="font-body font-bold text-foreground text-lg">Gestión de Docencia</h2>
               <button id="btn-new-teaching" class="btn-accent-pill text-sm px-4 py-2"><i class="fas fa-plus"></i> Nueva Entrada</button>
             </div>
             <div class="card-glass overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left admin-table">
                   <thead>
-                    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.03);">
+                    <tr style="border-bottom:1px solid var(--border);background:color-mix(in srgb, var(--text-gray) 3%, transparent);">
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Orden</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Rol</th>
                       <th class="px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">Institución</th>
@@ -170,11 +170,11 @@ import { API_BASE } from "../../lib/config";
   </main>
 
   <!-- MODAL CRUD -->
-  <div id="crud-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);">
+  <div id="crud-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:color-mix(in srgb, var(--shadow-color) 70%, transparent);backdrop-filter:blur(4px);">
     <div class="card-glass w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6" style="border:1px solid var(--border);">
       <div class="flex items-center justify-between mb-6">
-        <h3 id="modal-title" class="font-body font-bold text-white text-lg"></h3>
-        <button id="modal-close" class="text-white/60 hover:text-white text-xl leading-none">&times;</button>
+        <h3 id="modal-title" class="font-body font-bold text-foreground text-lg"></h3>
+        <button id="modal-close" class="text-muted hover:text-foreground text-xl leading-none">&times;</button>
       </div>
       <form id="crud-form" class="space-y-4">
         <div id="form-fields"></div>
@@ -201,9 +201,9 @@ import { API_BASE } from "../../lib/config";
   .filter-btn {
     padding: 8px 20px; border-radius: 9999px; font-family: Poppins, sans-serif;
     font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
-    border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-muted);
+    border: 1px solid color-mix(in srgb, var(--text-gray) 10%, transparent); background: color-mix(in srgb, var(--text-gray) 4%, transparent); color: var(--text-muted);
   }
-  .filter-btn.active { background: var(--accent); color: #000; border: none; font-weight: 600; }
+  .filter-btn.active { background: var(--accent); color: var(--accent-on); border: none; font-weight: 600; }
   .filter-btn:hover { opacity: 0.8; }
 
   /* ── Admin actions (edit / delete) ──────── */
@@ -214,18 +214,18 @@ import { API_BASE } from "../../lib/config";
     line-height: 1; user-select: none;
   }
   .admin-btn:active { transform: scale(0.95); }
-  .admin-btn-edit { background: rgba(96,165,250,0.12); color: #93bbfc; border-color: rgba(96,165,250,0.2); }
-  .admin-btn-edit:hover { background: rgba(96,165,250,0.22); }
-  .admin-btn-delete { background: rgba(248,113,113,0.12); color: #fca5a5; border-color: rgba(248,113,113,0.2); }
-  .admin-btn-delete:hover { background: rgba(248,113,113,0.22); }
-  .admin-btn-approve { background: rgba(0,229,160,0.12); color: #34d399; border-color: rgba(0,229,160,0.2); }
-  .admin-btn-approve:hover { background: rgba(0,229,160,0.22); }
-  .admin-btn-reject { background: rgba(248,113,113,0.12); color: #fca5a5; border-color: rgba(248,113,113,0.2); }
-  .admin-btn-reject:hover { background: rgba(248,113,113,0.22); }
-  .admin-btn-feature { background: rgba(251,191,36,0.12); color: #fcd34d; border-color: rgba(251,191,36,0.2); }
-  .admin-btn-feature:hover { background: rgba(251,191,36,0.22); }
-  .admin-btn-recover { background: rgba(96,165,250,0.12); color: #93bbfc; border-color: rgba(96,165,250,0.2); }
-  .admin-btn-recover:hover { background: rgba(96,165,250,0.22); }
+  .admin-btn-edit { background: color-mix(in srgb, var(--info) 12%, transparent); color: var(--info); border-color: color-mix(in srgb, var(--info) 20%, transparent); }
+  .admin-btn-edit:hover { background: color-mix(in srgb, var(--info) 22%, transparent); }
+  .admin-btn-delete { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 20%, transparent); }
+  .admin-btn-delete:hover { background: color-mix(in srgb, var(--error) 22%, transparent); }
+  .admin-btn-approve { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 20%, transparent); }
+  .admin-btn-approve:hover { background: color-mix(in srgb, var(--success) 22%, transparent); }
+  .admin-btn-reject { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 20%, transparent); }
+  .admin-btn-reject:hover { background: color-mix(in srgb, var(--error) 22%, transparent); }
+  .admin-btn-feature { background: color-mix(in srgb, var(--warning) 12%, transparent); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 20%, transparent); }
+  .admin-btn-feature:hover { background: color-mix(in srgb, var(--warning) 22%, transparent); }
+  .admin-btn-recover { background: color-mix(in srgb, var(--info) 12%, transparent); color: var(--info); border-color: color-mix(in srgb, var(--info) 20%, transparent); }
+  .admin-btn-recover:hover { background: color-mix(in srgb, var(--info) 22%, transparent); }
   .admin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
   /* ── Toggle active/inactive ─────────────── */
@@ -235,13 +235,13 @@ import { API_BASE } from "../../lib/config";
     display: inline-flex; align-items: center; gap: 6px; user-select: none; line-height: 1;
   }
   .toggle-chip:active { transform: scale(0.95); }
-  .toggle-chip-active { background: rgba(0,229,160,0.12); color: #34d399; border: 1px solid rgba(0,229,160,0.2); }
-  .toggle-chip-active:hover { background: rgba(248,113,113,0.12); color: #fca5a5; border-color: rgba(248,113,113,0.2); }
-  .toggle-chip-inactive { background: rgba(248,113,113,0.12); color: #fca5a5; border: 1px solid rgba(248,113,113,0.2); }
-  .toggle-chip-inactive:hover { background: rgba(0,229,160,0.12); color: #34d399; border-color: rgba(0,229,160,0.2); }
+  .toggle-chip-active { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 20%, transparent); }
+  .toggle-chip-active:hover { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 20%, transparent); }
+  .toggle-chip-inactive { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 20%, transparent); }
+  .toggle-chip-inactive:hover { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 20%, transparent); }
 
   /* ── Table row hover ────────────────────── */
-  .admin-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .admin-table tbody tr:hover { background: color-mix(in srgb, var(--text-gray) 2%, transparent); }
 </style>
 
 <script is:inline>
@@ -312,7 +312,7 @@ import { API_BASE } from "../../lib/config";
   // TESTIMONIALS
   async function loadTestimonials() {
     try { state.testimonials = await api(API + '/api/admin/testimonials'); renderTestimonials(); }
-    catch { document.getElementById('testimonials-tbody').innerHTML = '<tr><td colspan=\"7\" class=\"text-center py-8 font-body text-sm\" style=\"color:#ff2d55;\">Error al cargar testimonios.</td></tr>'; }
+    catch { document.getElementById('testimonials-tbody').innerHTML = '<tr><td colspan=\"7\" class=\"text-center py-8 font-body text-sm\" style=\"color:var(--error);\">Error al cargar testimonios.</td></tr>'; }
   }
 
   function renderTestimonials() {
@@ -327,8 +327,8 @@ import { API_BASE } from "../../lib/config";
     if (!filtered.length) { tbody.innerHTML = '<tr><td colspan=\"7\" class=\"text-center py-8 font-body text-sm\" style=\"color:var(--text-muted);\">No hay testimonios con este filtro.</td></tr>'; return; }
     tbody.innerHTML = filtered.map(t => '<tr style=\"border-bottom:1px solid var(--border);\">' +
       '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);white-space:nowrap;\">' + new Date(t.created_at).toLocaleDateString('es-CL') + '</td>' +
-      '<td class=\"px-4 py-3\"><div class=\"font-body text-sm font-medium text-white\">' + esc(t.name) + '</div><div class=\"font-body text-xs\" style=\"color:var(--text-muted);\">' + esc(t.email) + '</div>' + (t.company ? '<div class=\"font-body text-xs\" style=\"color:var(--accent);\">' + esc(t.company) + '</div>' : '') + '</td>' +
-      '<td class=\"px-4 py-3 font-body text-sm\" style=\"color:#FFD700;\">' + '?'.repeat(t.rating) + '?'.repeat(5-t.rating) + '</td>' +
+      '<td class=\"px-4 py-3\"><div class=\"font-body text-sm font-medium text-foreground\">' + esc(t.name) + '</div><div class=\"font-body text-xs\" style=\"color:var(--text-muted);\">' + esc(t.email) + '</div>' + (t.company ? '<div class=\"font-body text-xs\" style=\"color:var(--accent);\">' + esc(t.company) + '</div>' : '') + '</td>' +
+      '<td class=\"px-4 py-3 font-body text-sm\" style=\"color:var(--rating);\">' + '?'.repeat(t.rating) + '?'.repeat(5-t.rating) + '</td>' +
       '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-gray);\">' + esc(t.source) + '</td>' +
       '<td class=\"px-4 py-3 font-body text-sm\" style=\"color:var(--text-gray);max-width:240px;\"><div style=\"display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;\">' + esc(t.message) + '</div></td>' +
       '<td class=\"px-4 py-3\">' + badge(t) + '</td>' +
@@ -338,7 +338,7 @@ import { API_BASE } from "../../lib/config";
   }
 
   function badge(t) {
-    const c = t.status === 'pending' ? 'rgba(255,179,0,0.12);color:#ffb300;border:1px solid rgba(255,179,0,0.25)' : t.status === 'approved' ? 'rgba(0,229,160,0.12);color:var(--accent);border:1px solid rgba(0,229,160,0.25)' : 'rgba(255,45,85,0.12);color:#ff2d55;border:1px solid rgba(255,45,85,0.25)';
+    const c = t.status === 'pending' ? 'color-mix(in srgb, var(--warning) 12%, transparent);color:var(--warning);border:1px solid color-mix(in srgb, var(--warning) 25%, transparent)' : t.status === 'approved' ? 'color-mix(in srgb, var(--success) 12%, transparent);color:var(--success);border:1px solid color-mix(in srgb, var(--success) 25%, transparent)' : 'color-mix(in srgb, var(--error) 12%, transparent);color:var(--error);border:1px solid color-mix(in srgb, var(--error) 25%, transparent)';
     let l = t.status === 'pending' ? 'Pendiente' : t.status === 'approved' ? 'Aprobado' : 'Rechazado';
     if (t.featured) l += ' ?';
     return '<span class=\"font-body text-xs font-medium px-2.5 py-1 rounded-full\" style=\"background:' + c + ';\">' + l + '</span>';
@@ -385,7 +385,7 @@ import { API_BASE } from "../../lib/config";
     const labels = { whatsapp:'WhatsApp', instagram:'Instagram', x:'X (Twitter)', linkedin:'LinkedIn', github:'GitHub', referral:'Recomendación', google:'Google', other:'Otro' };
     const entries = Object.entries(counts).sort((a,b) => b[1]-a[1]);
     if (!entries.length) { el.innerHTML = '<p class=\"font-body text-sm col-span-full\" style=\"color:var(--text-muted);\">Aún no hay datos.</p>'; return; }
-    el.innerHTML = entries.map(([k,c]) => '<div class=\"p-4 rounded-xl\" style=\"background:rgba(255,255,255,0.03);border:1px solid var(--border);\"><p class=\"font-body text-2xl font-bold text-white\">' + c + '</p><p class=\"font-body text-xs\" style=\"color:var(--text-muted);\">' + (labels[k]||k) + '</p></div>').join('');
+    el.innerHTML = entries.map(([k,c]) => '<div class=\"p-4 rounded-xl\" style=\"background:color-mix(in srgb, var(--text-gray) 3%, transparent);border:1px solid var(--border);\"><p class=\"font-body text-2xl font-bold text-foreground\">' + c + '</p><p class=\"font-body text-xs\" style=\"color:var(--text-muted);\">' + (labels[k]||k) + '</p></div>').join('');
   }
 
   // CRUD GENERIC
@@ -402,8 +402,8 @@ import { API_BASE } from "../../lib/config";
       row: function(item) {
         return '<tr style=\"border-bottom:1px solid var(--border);\">' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);\">' + (item.sort_order||0) + '</td>' +
-          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-white font-medium\">' + esc(item.title) + '</span>' +
-          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'rgba(96,165,250,0.12);color:#93bbfc':'rgba(0,229,160,0.12);color:#34d399') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
+          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-foreground font-medium\">' + esc(item.title) + '</span>' +
+          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'color-mix(in srgb, var(--info) 12%, transparent);color:var(--info)':'color-mix(in srgb, var(--success) 12%, transparent);color:var(--success)') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
           '<td class=\"px-4 py-3\">' + (item.github ? '<a href=\"' + esc(item.github) + '\" target=\"_blank\" class=\"font-body text-xs\" style=\"color:var(--accent);\">Link</a>' : '<span class=\"font-body text-xs\" style=\"color:var(--text-muted);opacity:0.6;\"><i class="fas fa-times-circle" style="font-size:10px;"></i> No configurado</span>') + '</td>' +
           '<td class=\"px-4 py-3\">' + (item.demo ? '<a href=\"' + esc(item.demo) + '\" target=\"_blank\" class=\"font-body text-xs\" style=\"color:var(--accent);\">Demo</a>' : '<span class=\"font-body text-xs\" style=\"color:var(--text-muted);opacity:0.6;\"><i class="fas fa-times-circle" style=\"font-size:10px;"></i> No configurado</span>') + '</td>' +
           '<td class=\"px-4 py-3\">' + toggleChip(item.active, 'projects', item.id) + '</td>' +
@@ -430,8 +430,8 @@ import { API_BASE } from "../../lib/config";
       row: function(item) {
         return '<tr style=\"border-bottom:1px solid var(--border);\">' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);\">' + (item.sort_order||0) + '</td>' +
-          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-white font-medium\">' + esc(item.title) + '</span>' +
-          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'rgba(96,165,250,0.12);color:#93bbfc':'rgba(0,229,160,0.12);color:#34d399') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
+          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-foreground font-medium\">' + esc(item.title) + '</span>' +
+          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'color-mix(in srgb, var(--info) 12%, transparent);color:var(--info)':'color-mix(in srgb, var(--success) 12%, transparent);color:var(--success)') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
           '<td class=\"px-4 py-3 font-body text-sm\" style=\"color:var(--text-gray);\">' + esc(item.company) + '</td>' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);\">' + esc(item.period) + '</td>' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-gray);\">' + (item.achievements||[]).length + ' logros</td>' +
@@ -459,8 +459,8 @@ import { API_BASE } from "../../lib/config";
       row: function(item) {
         return '<tr style=\"border-bottom:1px solid var(--border);\">' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);\">' + (item.sort_order||0) + '</td>' +
-          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-white font-medium\">' + esc(item.title) + '</span>' +
-          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'rgba(96,165,250,0.12);color:#93bbfc':'rgba(0,229,160,0.12);color:#34d399') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
+          '<td class=\"px-4 py-3\"><span class=\"font-body text-sm text-foreground font-medium\">' + esc(item.title) + '</span>' +
+          ' <span class=\"font-body text-xs px-2 py-0.5 rounded-full\" style=\"background:' + (item.lang==='en'?'color-mix(in srgb, var(--info) 12%, transparent);color:var(--info)':'color-mix(in srgb, var(--success) 12%, transparent);color:var(--success)') + ';\">' + (item.lang||'es').toUpperCase() + '</span></td>' +
           '<td class=\"px-4 py-3 font-body text-sm\" style=\"color:var(--text-gray);\">' + esc(item.company) + '</td>' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-muted);\">' + esc(item.period) + '</td>' +
           '<td class=\"px-4 py-3 font-body text-xs\" style=\"color:var(--text-gray);\">' + (item.activities||[]).length + ' actividades</td>' +
@@ -482,7 +482,7 @@ import { API_BASE } from "../../lib/config";
   function loadWork() { api(API + '/api/admin/work-history').then(function(d) { state.work = d; renderTable('work'); }).catch(function(){ showError('work'); }); }
   function loadTeaching() { api(API + '/api/admin/teaching').then(function(d) { state.teaching = d; renderTable('teaching'); }).catch(function(){ showError('teaching'); }); }
 
-  function showError(s) { document.getElementById(SECTIONS[s].tbodyId).innerHTML = '<tr><td colspan=\"7\" class=\"text-center py-8 font-body text-sm\" style=\"color:#ff2d55;\">Error al cargar.</td></tr>'; }
+  function showError(s) { document.getElementById(SECTIONS[s].tbodyId).innerHTML = '<tr><td colspan=\"7\" class=\"text-center py-8 font-body text-sm\" style=\"color:var(--error);\">Error al cargar.</td></tr>'; }
 
   function renderTable(section) {
     var sec = SECTIONS[section];

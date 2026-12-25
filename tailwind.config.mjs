@@ -7,41 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        'accent': '#00e5a0',
-        'accent-hover': '#00c988',
-        'border-subtle': 'rgba(255, 255, 255, 0.08)',
-        'border-icon': 'rgba(255, 255, 255, 0.15)',
-        'blob': 'rgba(0, 229, 160, 0.20)'
+        accent: 'var(--accent)',
+        'accent-hover': 'var(--accent-hover)',
+        foreground: 'var(--text-white)',
+        copy: 'var(--text-gray)',
+        muted: 'var(--text-muted)',
+        'on-accent': 'var(--accent-on)',
+        'surface-dark': 'var(--bg-dark)',
+        'base-content': 'var(--text-white)',
+        'border-subtle': 'var(--border)',
+        'border-icon': 'var(--border-icon)',
+        blob: 'color-mix(in srgb, var(--accent) 20%, transparent)'
       },
       fontFamily: {
         'display': ['Bebas Neue', 'sans-serif'],
         'body': ['Poppins', 'sans-serif']
       },
       boxShadow: {
-        'glow': '0 0 20px rgba(0, 229, 160, 0.4)',
-        'card': '0 8px 32px rgba(0, 0, 0, 0.4)'
+        glow: 'var(--shadow-glow)',
+        'glow-sm': '0 0 12px color-mix(in srgb, var(--accent) 25%, transparent)',
+        card: 'var(--shadow-card)'
       }
     },
   },
   plugins: [require("@tailwindcss/typography"), require("daisyui")],
   daisyui: {
-    themes: [
-      {
-        'dark-portfolio': {
-          "primary": "#00e5a0",
-          "secondary": "#00c988",
-          "accent": "#00e5a0",
-          "neutral": "#111111",
-          "base-100": "#0a0a0a",
-          "base-200": "#1a1a1a",
-          "base-content": "#ffffff",
-          "info": "#00e5a0",
-          "success": "#00e5a0",
-          "warning": "#ffb300",
-          "error": "#ff2d55",
-        },
-      },
-      "dark"
-    ],
+    themes: ["dark"]
   }
 }

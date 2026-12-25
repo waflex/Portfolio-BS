@@ -26,20 +26,20 @@ const sources = [
     <div class="container mx-auto px-6 lg:px-10">
       <p class="section-label mb-3 animate-fade-up stagger-1">{tp("hero_label")}</p>
       <div class="divider-accent mx-auto mb-5"></div>
-      <h1 class="font-display text-white uppercase text-5xl lg:text-7xl mb-4 animate-fade-up stagger-2">
+      <h1 class="font-display text-foreground uppercase text-5xl lg:text-7xl mb-4 animate-fade-up stagger-2">
         {tp("hero_title")}
       </h1>
-      <p class="font-body text-gray-400 text-base max-w-lg mx-auto animate-fade-up stagger-3">
+      <p class="font-body text-muted text-base max-w-lg mx-auto animate-fade-up stagger-3">
         {tp("hero_description")}
       </p>
     </div>
   </section>
 
   <!-- Formulario -->
-  <section class="py-16" style="background-color: #0a0a0a;">
+  <section class="py-16" style="background-color: var(--bg-main);">
     <div class="container mx-auto px-6 lg:px-10 max-w-2xl">
       <div class="card-glass p-8 animate-fade-up">
-        <h2 class="font-body font-bold text-white text-xl mb-6">{tp("form_title")}</h2>
+        <h2 class="font-body font-bold text-foreground text-xl mb-6">{tp("form_title")}</h2>
 
         <form id="testimonialForm" class="space-y-5">
           <div>
@@ -66,7 +66,7 @@ const sources = [
               </button>
               <ul id="source-options" role="listbox" aria-label={tp("source_label")}
                 class="absolute z-50 w-full mt-1 rounded-xl overflow-hidden hidden"
-                style="background: #1a1a1a; border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+                style="background: var(--surface-raised); border: 1px solid var(--border); box-shadow: 0 8px 32px color-mix(in srgb, var(--shadow-color) 50%, transparent);">
                 {sources.map(s => (
                   <li role="option" aria-selected={s.disabled ? "true" : "false"}
                     data-value={s.value}
@@ -88,9 +88,9 @@ const sources = [
               {[1,2,3,4,5].map(n => (
                 <button type="button" data-value={n}
                   class="star-btn w-10 h-10 rounded-lg flex items-center justify-center text-lg transition-all duration-200"
-                  style="border: 1px solid var(--border-icon); color: #555;"
-                  onmouseover="this.style.borderColor='#FFD700'; this.style.color='#FFD700';"
-                  onmouseout="this.style.borderColor=''; this.style.color=''; if(!this.classList.contains('selected')){this.style.color='#555'; this.style.borderColor='var(--border-icon)';}">
+                  style="border: 1px solid var(--border-icon); color: var(--rating-empty);"
+                  onmouseover="this.style.borderColor='var(--rating)'; this.style.color='var(--rating)';"
+                  onmouseout="this.style.borderColor=''; this.style.color=''; if(!this.classList.contains('selected')){this.style.color='var(--rating-empty)'; this.style.borderColor='var(--border-icon)';}">
                   <i class="fas fa-star"></i>
                 </button>
               ))}
@@ -112,10 +112,10 @@ const sources = [
 
           <div id="form-status" class="hidden">
             <p id="form-success" class="font-body text-sm text-center py-3 rounded-xl hidden"
-              style="background: rgba(0,229,160,0.12); color: var(--accent); border: 1px solid rgba(0,229,160,0.3);">
+              style="background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);">
               <span>{tp("success_text")}</span></p>
             <p id="form-error" class="font-body text-sm text-center py-3 rounded-xl hidden"
-              style="background: rgba(255,45,85,0.12); color: #ff2d55; border: 1px solid rgba(255,45,85,0.3);">
+              style="background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);">
               <span>{tp("error_send")}</span></p>
           </div>
 
@@ -130,7 +130,7 @@ const sources = [
   <!-- Lista de testimonios aprobados -->
   <section class="py-16" style="background: var(--bg-dark);">
     <div class="container mx-auto px-6 lg:px-10">
-      <h2 class="font-body font-bold text-white text-2xl mb-8 text-center" set:html={tp("list_title")}></h2>
+      <h2 class="font-body font-bold text-foreground text-2xl mb-8 text-center" set:html={tp("list_title")}></h2>
       <div id="all-testimonials" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[100px]">
         <div class="col-span-full flex items-center justify-center py-12">
           <div class="flex items-center gap-3 font-body text-sm" style="color: var(--text-muted);">
@@ -144,8 +144,8 @@ const sources = [
 </main>
 
 <style is:global>
-  .custom-select-option:hover { background: rgba(0, 229, 160, 0.10); }
-  .custom-select-option[aria-selected="true"] { background: rgba(0, 229, 160, 0.06); }
+  .custom-select-option:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .custom-select-option[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 </style>
 
 <script>
@@ -190,9 +190,9 @@ const sources = [
         ratingInput.value = selectedRating;
         starBtns.forEach((s, i) => {
           if (i < selectedRating) {
-            s.style.color = "#FFD700"; s.style.borderColor = "#FFD700"; s.classList.add("selected");
+            s.style.color = "var(--rating)"; s.style.borderColor = "var(--rating)"; s.classList.add("selected");
           } else {
-            s.style.color = "#555"; s.style.borderColor = "var(--border-icon)"; s.classList.remove("selected");
+            s.style.color = "var(--rating-empty)"; s.style.borderColor = "var(--border-icon)"; s.classList.remove("selected");
           }
         });
       });
@@ -218,7 +218,7 @@ const sources = [
       opt.addEventListener("click", () => {
         if (opt.getAttribute("aria-disabled") === "true") return;
         valueDisplay.textContent = opt.textContent.trim();
-        valueDisplay.style.color = "#fff";
+        valueDisplay.style.color = "var(--text-white)";
         hiddenInput.value = opt.dataset.value;
         document.querySelectorAll(".custom-select-option .fa-check").forEach(c => c.classList.add("hidden"));
         const check = opt.querySelector(".fa-check");
@@ -268,7 +268,7 @@ const sources = [
         if (res.ok) {
           formSuccess?.classList.remove("hidden"); formError?.classList.add("hidden");
           form.reset(); selectedRating = 0; ratingInput.value = "0";
-          starBtns.forEach(s => { s.style.color = "#555"; s.style.borderColor = "var(--border-icon)"; s.classList.remove("selected"); });
+          starBtns.forEach(s => { s.style.color = "var(--rating-empty)"; s.style.borderColor = "var(--border-icon)"; s.classList.remove("selected"); });
           charCount.textContent = msg.char_count.replace("{len}", "0");
           loadApproved();
         } else {
@@ -298,11 +298,11 @@ const sources = [
         }
         container.innerHTML = data.map(t => `
           <article class="card-glass p-6 flex flex-col">
-            <div class="flex gap-0.5 mb-3">${Array.from({ length: 5 }, (_, i) => i < t.rating ? '<i class="fas fa-star" style="color: #FFD700; font-size: 13px;"><\/i>' : '<i class="far fa-star" style="color: #555; font-size: 13px;"><\/i>').join("")}<\/div>
+            <div class="flex gap-0.5 mb-3">${Array.from({ length: 5 }, (_, i) => i < t.rating ? '<i class="fas fa-star" style="color: var(--rating); font-size: 13px;"><\/i>' : '<i class="far fa-star" style="color: var(--rating-empty); font-size: 13px;"><\/i>').join("")}<\/div>
             <blockquote class="font-body text-sm leading-relaxed flex-grow mb-4" style="color: var(--text-gray);">&ldquo;${t.message}&rdquo;<\/blockquote>
             <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);">
-              <div class="w-10 h-10 rounded-full flex items-center justify-center text-black text-sm font-bold flex-shrink-0" style="background: var(--accent);">${t.name.charAt(0).toUpperCase()}<\/div>
-              <div><p class="font-body text-sm font-semibold text-white">${t.name}<\/p>${t.company ? `<p class="font-body text-xs" style="color: var(--text-muted);">${t.company}<\/p>` : ""}<\/div>
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-on-accent text-sm font-bold flex-shrink-0" style="background: var(--accent);">${t.name.charAt(0).toUpperCase()}<\/div>
+              <div><p class="font-body text-sm font-semibold text-foreground">${t.name}<\/p>${t.company ? `<p class="font-body text-xs" style="color: var(--text-muted);">${t.company}<\/p>` : ""}<\/div>
             <\/div>
           <\/article>
         `).join("");

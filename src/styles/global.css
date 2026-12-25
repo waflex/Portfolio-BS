@@ -1,6 +1,8 @@
 /* ─── Fuentes ─────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap');
 
+@import "./theme.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,8 +16,8 @@ html {
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #cccccc;
+  background-color: var(--bg-main);
+  color: var(--text-gray);
   font-family: 'Poppins', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -27,8 +29,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--accent) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 3%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
   z-index: -2;
   pointer-events: none;
@@ -39,31 +41,16 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, transparent 40%, #0a0a0a 100%);
+  background: radial-gradient(ellipse at 50% 0%, transparent 40%, var(--bg-main) 100%);
   z-index: -1;
   pointer-events: none;
 }
 
-/* ─── Variables CSS ───────────────────────────────── */
-:root {
-  --accent:       #00e5a0;
-  --accent-hover: #00c988;
-  --bg-main:      #0a0a0a;
-  --bg-dark:      #111111;
-  --bg-card:      rgba(20, 20, 20, 0.85);
-  --text-white:   #ffffff;
-  --text-gray:    #cccccc;
-  --text-muted:   #888888;
-  --border:       rgba(255, 255, 255, 0.10);
-  --border-icon:  rgba(255, 255, 255, 0.15);
-  --shadow-glow:  0 0 24px rgba(0, 229, 160, 0.45);
-  --shadow-card:  0 8px 32px rgba(0, 0, 0, 0.50);
-}
 
 /* ─── Scrollbar ───────────────────────────────────── */
 ::-webkit-scrollbar       { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #00e5a0; border-radius: 999px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
 
 /* ─── Tipografía ──────────────────────────────────── */
 .font-display { font-family: 'Bebas Neue', sans-serif; }
@@ -80,15 +67,15 @@ body::after {
 
   /* Título de sección */
   .section-title {
-    @apply font-body font-bold text-white text-3xl leading-snug;
+    @apply font-body font-bold text-foreground text-3xl leading-snug;
   }
 
-  /* Botón primario verde pill */
+  /* Botón primario */
   .btn-accent-pill {
     @apply inline-flex items-center gap-3 px-7 py-3.5 rounded-full font-body font-semibold text-sm
            transition-all duration-200 hover:scale-105;
     background: var(--accent);
-    color: #000;
+    color: var(--accent-on);
     box-shadow: var(--shadow-glow);
   }
   .btn-accent-pill:hover { background: var(--accent-hover); }
@@ -96,7 +83,7 @@ body::after {
   /* Botón outlined pill */
   .btn-outline-pill {
     @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-body font-semibold text-sm
-           border-2 text-white transition-all duration-200 hover:scale-105;
+           border-2 text-foreground transition-all duration-200 hover:scale-105;
     border-color: var(--border-icon);
   }
   .btn-outline-pill:hover {
@@ -112,8 +99,8 @@ body::after {
     box-shadow: var(--shadow-card);
   }
   .card-glass:hover {
-    border-color: rgba(0, 229, 160, 0.25);
-    box-shadow: 0 16px 48px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,229,160,0.15);
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    box-shadow: 0 16px 48px color-mix(in srgb, var(--shadow-color) 65%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent);
     transform: translateY(-2px);
   }
 
@@ -138,10 +125,10 @@ body::after {
   .stat-icon:hover, .stat-icon.active {
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 0 12px rgba(0,229,160,0.30);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
-  /* Divisor verde */
+  /* Divisor de acento */
   .divider-accent {
     @apply w-12 h-0.5 rounded-full;
     background: var(--accent);
@@ -163,8 +150,8 @@ body::after {
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 12px rgba(0,229,160,0.30); }
-  50%       { box-shadow: 0 0 28px rgba(0,229,160,0.60); }
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent); }
+  50%       { box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 60%, transparent); }
 }
 @keyframes slide-in-right {
   from { opacity: 0; transform: translateX(20px); }
@@ -183,7 +170,7 @@ body::after {
 
 /* ─── Navbar scroll effect ────────────────────────── */
 .navbar-scrolled {
-  background: rgba(10, 10, 10, 0.92) !important;
+  background: color-mix(in srgb, var(--bg-main) 92%, transparent) !important;
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
@@ -199,7 +186,7 @@ body::after {
   @apply flex items-center gap-3;
 }
 .check-box {
-  @apply w-5 h-5 rounded flex items-center justify-center flex-shrink-0 text-black text-xs;
+  @apply w-5 h-5 rounded flex items-center justify-center flex-shrink-0 text-on-accent text-xs;
   background: var(--accent);
 }
 
@@ -211,18 +198,18 @@ body::after {
 
 /* ─── Form inputs ─────────────────────────────────── */
 .form-input {
-  @apply w-full rounded-xl px-4 py-3 text-sm font-body text-white
+  @apply w-full rounded-xl px-4 py-3 text-sm font-body text-foreground
          transition-all duration-200 outline-none;
-  background: rgba(255,255,255,0.05);
+  background: color-mix(in srgb, var(--text-gray) 5%, transparent);
   border: 1px solid var(--border-icon);
 }
 .form-input::placeholder {
-  color: #888888;
+  color: var(--text-muted);
   opacity: 1;
 }
 .form-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0,229,160,0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 /* Evita que el encabezado fijo cubra los títulos al navegar por anclas. */
 main section[id] { scroll-margin-top: 88px; }

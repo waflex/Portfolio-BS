@@ -12,7 +12,7 @@ const apiEndpoint = "/api/teaching" + (lang !== "es" ? "?lang=" + lang : "");
 const teachingHistory = await fetchFromAPI(apiEndpoint, lang === "en" ? englishFallback : fallbackTeaching);
 ---
 
-<section id="teaching" class="py-24" style="background-color: #0a0a0a;">
+<section id="teaching" class="py-24" style="background-color: var(--bg-main);">
   <div class="container mx-auto px-6 lg:px-10">
 
     <!-- Header -->
@@ -22,7 +22,7 @@ const teachingHistory = await fetchFromAPI(apiEndpoint, lang === "en" ? englishF
       <h2 class="section-title text-3xl lg:text-4xl">
         {t("teaching.title")}
       </h2>
-      <p class="font-body text-gray-400 text-base mt-3 max-w-xl mx-auto">
+      <p class="font-body text-muted text-base mt-3 max-w-xl mx-auto">
         {t("teaching.description")}
       </p>
     </div>

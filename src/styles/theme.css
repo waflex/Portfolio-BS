@@ -1,0 +1,53 @@
+/*
+ * Paleta de JRT Dev — cambiar aquí, no en los componentes.
+ * Valores de marca, superficies, texto y estados semánticos en un solo lugar.
+ * Los colores originales de tecnologías e insignias se conservan.
+ */
+:root, [data-theme="dark-portfolio"] {
+  /* Marca: azul noche y cian */
+  --accent: #18DDE3;
+  --accent-hover: #00C0CB;
+  --accent-on: #06131D;
+  --accent-secondary: #43E2B5;
+  --bg-main: #050D21;
+  --bg-dark: #0B182B;
+  --surface-raised: #11243A;
+
+  /* Tipografía y estados */
+  --text-white: #F0F5FA;
+  --text-gray: #CAD5E2;
+  --text-muted: #A0B2C6;
+  --success: var(--accent-secondary);
+  --error: #FDA4AF;
+  --warning: #FCD34D;
+  --info: #93C5FD;
+  --rating: #FFD166;
+  --rating-empty: #8594A6;
+
+  /* Superficies y transparencias: derivadas de la misma paleta */
+  --bg-card: color-mix(in srgb, var(--surface-raised) 85%, transparent);
+  --bg-panel: color-mix(in srgb, var(--bg-dark) 95%, transparent);
+  --border: color-mix(in srgb, var(--text-gray) 13%, transparent);
+  --border-icon: color-mix(in srgb, var(--text-gray) 22%, transparent);
+  --shadow-color: #02070E;
+  --shadow-glow: 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent);
+  --shadow-card: 0 8px 32px color-mix(in srgb, var(--shadow-color) 50%, transparent);
+
+  /* DaisyUI v5: los tokens del componente también leen la paleta. */
+  --color-primary: var(--accent);
+  --color-primary-content: var(--accent-on);
+  --color-secondary: var(--accent-secondary);
+  --color-secondary-content: var(--accent-on);
+  --color-accent: var(--accent);
+  --color-accent-content: var(--accent-on);
+  --color-neutral: var(--bg-dark);
+  --color-neutral-content: var(--text-white);
+  --color-base-100: var(--bg-main);
+  --color-base-200: var(--bg-dark);
+  --color-base-300: var(--surface-raised);
+  --color-base-content: var(--text-white);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+}

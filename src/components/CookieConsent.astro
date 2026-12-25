@@ -20,11 +20,11 @@ const t = useTranslation(lang);
   >
     <div
       class="mx-auto max-w-3xl mb-4 mx-4 lg:mx-auto p-5 rounded-2xl backdrop-blur-md"
-      style="background: rgba(15,15,15,0.95); border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.7);"
+      style="background: color-mix(in srgb, var(--bg-dark) 95%, transparent); border: 1px solid var(--border); box-shadow: 0 8px 40px color-mix(in srgb, var(--shadow-color) 70%, transparent);"
     >
       <div class="flex flex-col sm:flex-row items-start gap-4">
         <div class="flex-1 min-w-0">
-          <p class="font-body text-sm font-semibold text-white mb-1">
+          <p class="font-body text-sm font-semibold text-foreground mb-1">
             {t("cookie.title")}
           </p>
           <p class="font-body text-xs leading-relaxed" style="color: var(--text-muted);" set:html={t("cookie.description")}>
@@ -35,7 +35,7 @@ const t = useTranslation(lang);
             id="cookie-accept"
             class="flex-1 sm:flex-initial px-5 py-2.5 rounded-full font-body font-semibold text-xs
                    transition-all duration-200 hover:scale-105"
-            style="background: var(--accent); color: #000;"
+            style="background: var(--accent); color: var(--accent-on);"
           >
             {t("cookie.accept")}
           </button>
@@ -57,7 +57,7 @@ const t = useTranslation(lang);
     id="cookie-settings-btn"
     class="fixed bottom-4 left-4 z-50 hidden w-10 h-10 rounded-full
            flex items-center justify-center text-sm transition-all duration-200 hover:scale-110"
-    style="background: rgba(15,15,15,0.9); border: 1px solid var(--border-icon); color: var(--text-muted);"
+    style="background: color-mix(in srgb, var(--bg-dark) 90%, transparent); border: 1px solid var(--border-icon); color: var(--text-muted);"
     aria-label={t("cookie.settings_title")}
     title={t("cookie.settings_title")}
   >

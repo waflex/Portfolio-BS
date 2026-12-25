@@ -57,14 +57,14 @@ function projectCards(rows, lang, fallback) {
   if (fallback) projects.sort((a, b) => a.order - b.order);
   return projects.map(project => {
     const image = project.image ? `<div class="h-48 overflow-hidden relative"><img src="${escape(project.image)}" alt="${escape(project.title)}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy"></div>` : "";
-    const meter = project.server && !image ? `<figure class="p-6 h-48 bg-black text-sm font-mono">
-      <figcaption class="mb-4 text-gray-400">${es ? "VPS · datos ficticios" : "VPS · sample data"}</figcaption>
+    const meter = project.server && !image ? `<figure class="p-6 h-48 bg-surface-dark text-sm font-mono">
+      <figcaption class="mb-4 text-muted">${es ? "VPS · datos ficticios" : "VPS · sample data"}</figcaption>
       ${["CPU", "RAM", es ? "Disco" : "Disk"].map((label, i) => `<div class="flex items-center gap-3 mb-2"><span class="w-12">${label}</span><meter class="flex-1 min-w-0" aria-label="${label}" max="100" value="${[21,54,37][i]}"></meter><span>${[21,54,37][i]}%</span></div>`).join("")}
     </figure>` : "";
     return `<article class="card-glass flex flex-col overflow-hidden">
       ${image || meter}
       <div class="flex flex-col flex-grow p-6">
-        <h3 class="font-body font-bold text-lg text-white mb-2">${escape(project.title)}</h3>
+        <h3 class="font-body font-bold text-lg text-foreground mb-2">${escape(project.title)}</h3>
         ${project.summary ? `<p class="mb-3 text-sm" style="color:var(--accent)">${escape(project.summary)}</p>` : ""}
         <p class="font-body text-sm leading-relaxed mb-5" style="color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${escape(project.description)}</p>
         <div class="flex flex-wrap gap-2 mb-6">${badges(project.technologies, true)}</div>
@@ -86,22 +86,22 @@ function historyCards(kind, rows, lang) {
   if (!teaching) items.sort((a,b) => (Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
     || Number(/ipchile|profesional de chile/i.test(b.company)) - Number(/ipchile|profesional de chile/i.test(a.company)));
   return items.map(job => {
-    const roleIcon = teaching ? `<div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-black text-xl" style="background:var(--accent);">
+    const roleIcon = teaching ? `<div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-on-accent text-xl" style="background:var(--accent);">
         <i class="${/docente|lecturer|teacher/i.test(job.title) ? "fas fa-chalkboard-teacher" : "fas fa-headset"}"></i></div>` : "";
     const list = teaching ? job.activities : job.achievements;
     return `<article class="card-glass p-7 flex flex-col">
       <div class="flex flex-wrap items-start gap-4 mb-4">
         ${roleIcon}
         <div class="flex-1 min-w-0">
-          <h3 class="font-body font-bold text-white text-lg leading-tight">${escape(job.title)}</h3>
+          <h3 class="font-body font-bold text-foreground text-lg leading-tight">${escape(job.title)}</h3>
           <p class="font-body text-sm mt-1" style="color:var(--accent);">${escape(job.company)}</p>
         </div>
-        <span class="ml-auto font-body text-xs font-medium px-3 py-1.5 rounded-full flex-shrink-0 mt-1" style="background:rgba(0,229,160,0.12);color:var(--accent);border:1px solid rgba(0,229,160,0.25);">${escape(job.period)}</span>
+        <span class="ml-auto font-body text-xs font-medium px-3 py-1.5 rounded-full flex-shrink-0 mt-1" style="background:color-mix(in srgb, var(--accent) 12%, transparent);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);">${escape(job.period)}</span>
       </div>
       <div class="divider-accent mb-4"></div>
       <p class="font-body text-sm leading-relaxed mb-5" style="color:var(--text-muted);">${escape(job.description)}</p>
       <div class="mb-6 flex-grow">
-        <p class="font-body text-xs font-semibold uppercase tracking-wider mb-3 text-white">${escape(t(teaching ? "teaching.activities_title" : "work.achievements_title"))}</p>
+        <p class="font-body text-xs font-semibold uppercase tracking-wider mb-3 text-foreground">${escape(t(teaching ? "teaching.activities_title" : "work.achievements_title"))}</p>
         <ul class="space-y-2">${list.map(item => `<li class="flex items-start gap-3"><div class="timeline-dot mt-[6px]"></div><span class="font-body text-sm" style="color:var(--text-gray);">${escape(item)}</span></li>`).join("")}</ul>
       </div>
       <div class="flex flex-wrap gap-2">${badges(job.technologies)}</div>
@@ -112,6 +112,6 @@ function historyCards(kind, rows, lang) {
 export function renderContentCards(kind, rows, lang = "es", fallback = false) {
   if (!["projects", "work", "teaching"].includes(kind)) throw new Error("Unknown content section");
   validateRows(kind, rows);
-  if (!rows.length) return `<p class="col-span-full text-center text-gray-400 py-8">${lang === "es" ? "No hay contenido publicado en esta sección." : "No published content in this section."}</p>`;
+  if (!rows.length) return `<p class="col-span-full text-center text-muted py-8">${lang === "es" ? "No hay contenido publicado en esta sección." : "No published content in this section."}</p>`;
   return kind === "projects" ? projectCards(rows, lang, fallback) : historyCards(kind, rows, lang);
 }

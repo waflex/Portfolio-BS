@@ -43,7 +43,7 @@ const contactInfo = [
       <h2 class="section-title text-3xl lg:text-4xl">
         {t("contact.title")}
       </h2>
-      <p class="font-body text-gray-400 text-base mt-3 max-w-xl mx-auto">
+      <p class="font-body text-muted text-base mt-3 max-w-xl mx-auto">
         {t("contact.description")}
       </p>
     </div>
@@ -52,7 +52,7 @@ const contactInfo = [
 
       <!-- ── Datos de contacto ──────────────────── -->
       <div class="card-glass p-8 flex flex-col animate-fade-up">
-        <h3 class="font-body font-bold text-white text-xl mb-6">
+        <h3 class="font-body font-bold text-foreground text-xl mb-6">
           {t("contact.info_title")}
         </h3>
 
@@ -64,12 +64,11 @@ const contactInfo = [
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-center gap-4 group rounded-xl p-3 -mx-3 transition-colors duration-200"
-                style="hover:background: rgba(0,229,160,0.05);"
-                onmouseover="this.style.background='rgba(0,229,160,0.05)';"
+                onmouseover="this.style.background='color-mix(in srgb, var(--accent) 5%, transparent)';"
                 onmouseout="this.style.background='transparent';"
               >
                 <div
-                  class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-black text-lg
+                  class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-on-accent text-lg
                          transition-transform duration-200 group-hover:scale-110"
                   style="background: var(--accent);"
                 >
@@ -80,7 +79,7 @@ const contactInfo = [
                     {item.labelKey ? t("contact." + item.labelKey) : item.value}
                   </p>
                   <p
-                    class="font-body text-sm font-semibold text-white transition-colors group-hover:text-accent"
+                    class="font-body text-sm font-semibold text-foreground transition-colors group-hover:text-accent"
                     style="transition: color 0.2s;"
                   >
                     {item.value}
@@ -118,7 +117,7 @@ const contactInfo = [
 
       <!-- ── Formulario ─────────────────────────── -->
       <div class="card-glass p-8 animate-fade-up stagger-2">
-        <h3 class="font-body font-bold text-white text-xl mb-6">
+        <h3 class="font-body font-bold text-foreground text-xl mb-6">
           {t("contact.form_title")}
         </h3>
 
@@ -188,14 +187,14 @@ const contactInfo = [
             <p
               id="form-success"
               class="font-body text-sm text-center py-3 rounded-xl hidden"
-              style="background: rgba(0,229,160,0.12); color: var(--accent); border: 1px solid rgba(0,229,160,0.3);"
+              style="background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);"
             >
               {t("contact.success_text")}
             </p>
             <p
               id="form-error"
               class="font-body text-sm text-center py-3 rounded-xl hidden"
-              style="background: rgba(255,45,85,0.12); color: #ff2d55; border: 1px solid rgba(255,45,85,0.3);"
+              style="background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);"
             >
               {t("contact.error_text")} <a href="mailto:contacto@jrtdev.cl" class="underline">contacto@jrtdev.cl</a>
             </p>
