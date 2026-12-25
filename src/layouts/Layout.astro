@@ -79,7 +79,7 @@ const ogUrl = canonicalUrl;
         "@type": "Person",
         "name": "Jonathan Rojas",
         "url": "https://jrtdev.cl",
-        "jobTitle": "Ingeniero Informático | Desarrollador Full Stack",
+        "jobTitle": "Ingeniero en Informática",
         "sameAs": [
           "https://www.linkedin.com/in/jonathanrojast/",
           "https://github.com/waflex"
@@ -103,25 +103,32 @@ const ogUrl = canonicalUrl;
         }
       });
 
-      // Active nav link on scroll
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              navLinks.forEach((link) => {
-                link.classList.remove("active-link");
-                if (link.getAttribute("href").endsWith(`#${entry.target.id}`)) {
-                  link.classList.add("active-link");
-                }
-              });
-            }
-          });
-        },
-        { threshold: 0.4 },
-      );
-      sections.forEach((s) => observer.observe(s));
+      // Follow the actual section order, including short sections and tall content.
+      const navLinks = [...document.querySelectorAll<HTMLAnchorElement>("#navbar .nav-link")];
+      const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")]
+        .filter((section) => navLinks.some((link) => link.hash === `#${section.id}`));
+      const updateActiveLink = () => {
+        if (!sections.length) return;
+        const offset = (navbar?.offsetHeight ?? 70) + 20;
+        const active = sections.filter((section) => section.getBoundingClientRect().top <= offset).at(-1) ?? sections[0];
+        const current = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+          ? sections.at(-1) : active;
+        navLinks.forEach(link => {
+          const selected = link.hash === `#${current?.id}`;
+          link.classList.toggle("active-link", selected);
+          if (selected) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      let frame = 0;
+      window.addEventListener("scroll", () => {
+        if (!frame) frame = requestAnimationFrame(() => {
+          updateActiveLink();
+          frame = 0;
+        });
+      }, { passive: true });
+      window.addEventListener("resize", updateActiveLink);
+      updateActiveLink();
 
       // Fade-up on scroll
       const fadeEls = document.querySelectorAll(".animate-fade-up");

@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Jonathan Rojas | IT support and web development · JRT Dev",
-    "description": "Jonathan Rojas, IT support and web development in La Serena. Experience, CV and JRT Dev services in automation, consulting and Linux infrastructure.",
+    "title": "Jonathan Rojas | Computer Engineer · JRT Dev",
+    "description": "Computer engineer experienced in IT service management, infrastructure, software development and teaching. Technology solutions with a long-term perspective.",
     "keywords": "Jonathan Rojas, Portfolio, Full Stack Developer, Computer Engineer, JavaScript, React, Node.js, Chile",
     "author": "Jonathan Rojas",
     "lang_label": "Language"
@@ -16,13 +16,14 @@
     "contact": "Contact",
     "download_cv": "Download CV",
     "menu_label": "Open menu",
-    "services": "Services"
+    "services": "Services",
+    "credentials": "Certifications"
   },
   "hero": {
-    "label": "IT SUPPORT · WEB DEVELOPMENT",
+    "label": "COMPUTER ENGINEER",
     "first_name": "JONATHAN",
     "last_name": "ROJAS",
-    "description": "I support students and faculty at IPCHILE. I also build web applications and automate repetitive tasks for teams.",
+    "description": "I approach technology challenges from diagnosis through implementation. I adapt to different environments and look for solutions that meet immediate needs while remaining sustainable in the long term.",
     "cta_contact": "View experience and CV",
     "cta_projects": "Explore JRT Dev services",
     "years_label": "Years of",
@@ -38,11 +39,11 @@
   },
   "about": {
     "label": "About Me",
-    "title_line1": "Computer engineer",
-    "title_line2": "IT support",
-    "title_line3": "and web development",
-    "p1": "At IPCHILE I prepare computer labs, troubleshoot hardware and software and follow up on support tickets.",
-    "p2": "I also build custom applications for schools and small businesses. I bring that experience into the classroom as a computing instructor at AIEP and IPCHILE.",
+    "title_line1": "Computer Engineer",
+    "title_line2": "Technical judgement",
+    "title_line3": "and long-term thinking",
+    "p1": "My background combines IT service and infrastructure management, software development, technical support and higher education teaching. These experiences help me understand both the technical aspects of a problem and the needs of the people and organizations that rely on technology.",
+    "p2": "My approach is to understand the context, evaluate alternatives and find the right solution for each situation. I prioritize efficient short-term measures that keep operations running without compromising long-term stability, security or the ability to evolve.",
     "cta_work": "Let's work together",
     "download_cv": "Download CV",
     "years_badge": "Years of Experience",

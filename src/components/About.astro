@@ -6,15 +6,24 @@ import { useTranslation } from "../i18n";
 const { lang = "es" } = Astro.props;
 const t = useTranslation(lang);
 
-const skills = [
-  "JavaScript & TypeScript",
-  "React & Node.js",
-  "REST APIs & Express",
-  "MySQL & MongoDB",
-  "PHP & Python",
-  "Redes & Linux",
-  "Metodologías Ágiles",
-  "Docencia Técnica",
+const skills = lang === "es" ? [
+  "Gestión e infraestructura TI",
+  "Microsoft 365 & Active Directory",
+  "Redes, Linux & servidores",
+  "Desarrollo Full Stack & APIs",
+  "Bases de datos",
+  "Automatización de procesos",
+  "Diagnóstico y resolución de incidencias",
+  "Docencia y capacitación técnica",
+] : [
+  "IT management & infrastructure",
+  "Microsoft 365 & Active Directory",
+  "Networking, Linux & servers",
+  "Full Stack development & APIs",
+  "Databases",
+  "Process automation",
+  "Troubleshooting & incident resolution",
+  "Teaching & technical training",
 ];
 ---
 
@@ -88,7 +97,8 @@ const skills = [
         <p class="font-body text-gray-400 text-base leading-relaxed mb-4">
           {t("about.p1")}
         </p>
-        <p class="font-body text-gray-400 text-base leading-relaxed mb-8" set:html={t("about.p2")}>
+        <p class="font-body text-gray-400 text-base leading-relaxed mb-8">
+          {t("about.p2")}
         </p>
 
         <!-- Skills grid -->

@@ -1,13 +1,13 @@
 {
   "site": {
-    "title": "Jonathan Rojas | Soporte TI y desarrollo web · JRT Dev",
-    "description": "Jonathan Rojas, soporte TI y desarrollo web en La Serena. Experiencia, CV y servicios de JRT Dev en automatización, consultoría e infraestructura Linux.",
+    "title": "Jonathan Rojas | Ingeniero en Informática · JRT Dev",
+    "description": "Ingeniero en Informática con experiencia en gestión de servicios TI, infraestructura, desarrollo de software y docencia. Soluciones tecnológicas con visión a largo plazo.",
     "keywords": "Jonathan Rojas, Portafolio, Full Stack Developer, Ingeniero Informático, JavaScript, React, Node.js, Chile",
     "author": "Jonathan Rojas",
     "lang_label": "Idioma"
   },
   "nav": {
-    "home": "Home",
+    "home": "Inicio",
     "about": "Sobre mí",
     "projects": "Proyectos",
     "experience": "Experiencia",
@@ -16,13 +16,14 @@
     "contact": "Contacto",
     "download_cv": "Descargar CV",
     "menu_label": "Abrir menú",
-    "services": "Servicios"
+    "services": "Servicios",
+    "credentials": "Certificaciones"
   },
   "hero": {
-    "label": "SOPORTE TI · DESARROLLO WEB",
+    "label": "INGENIERO EN INFORMÁTICA",
     "first_name": "JONATHAN",
     "last_name": "ROJAS",
-    "description": "En IPCHILE doy soporte a estudiantes y docentes. También desarrollo aplicaciones web y automatizo tareas para equipos que quieren dedicar menos tiempo al trabajo manual.",
+    "description": "Abordo desafíos tecnológicos desde el diagnóstico hasta la implementación. Me adapto a distintos entornos y busco soluciones que respondan a las necesidades del presente con una visión sostenible a largo plazo.",
     "cta_contact": "Ver experiencia y CV",
     "cta_projects": "Explorar servicios JRT Dev",
     "years_label": "Años de",
@@ -38,11 +39,11 @@
   },
   "about": {
     "label": "Sobre mí",
-    "title_line1": "Ingeniero informático",
-    "title_line2": "Soporte TI",
-    "title_line3": "y desarrollo web",
-    "p1": "En IPCHILE preparo laboratorios, resuelvo incidencias de hardware y software y hago seguimiento de los tickets de soporte.",
-    "p2": "También desarrollo aplicaciones a medida para instituciones educativas y pymes. En AIEP e IPCHILE llevo esa experiencia al aula como docente de informática.",
+    "title_line1": "Ingeniero en Informática",
+    "title_line2": "Criterio técnico",
+    "title_line3": "y visión a largo plazo",
+    "p1": "Mi trayectoria combina la gestión de servicios e infraestructura TI, el desarrollo de software, el soporte técnico y la docencia superior. Estas experiencias me permiten comprender tanto los aspectos técnicos de un problema como las necesidades de las personas y organizaciones que dependen de la tecnología.",
+    "p2": "Mi enfoque es entender el contexto, evaluar alternativas y encontrar la solución más adecuada para cada situación. Priorizo medidas eficientes en el corto plazo que permitan mantener la continuidad operativa, sin comprometer la estabilidad, seguridad y capacidad de evolución a futuro.",
     "cta_work": "Trabajemos juntos",
     "download_cv": "Descargar CV",
     "years_badge": "Años de Experiencia",

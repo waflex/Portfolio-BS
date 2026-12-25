@@ -6,14 +6,19 @@ const t = useTranslation(lang);
 
 const alternatePage = Astro.url.pathname.includes("/testimonials") ? "testimonials/" : "";
 const navLinks = [
-  { key: "home",        href: `/${lang !== "es" ? lang + "/" : ""}#home` },
-  { key: "about",       href: `/${lang !== "es" ? lang + "/" : ""}#about` },
-  { key: "projects",    href: `/${lang !== "es" ? lang + "/" : ""}#projects` },
-  { key: "experience",  href: `/${lang !== "es" ? lang + "/" : ""}#work` },
-  { key: "services",    href: `/${lang !== "es" ? lang + "/" : ""}#services` },
-  { key: "testimonials",href: `/${lang !== "es" ? lang + "/" : ""}#testimonials` },
-  { key: "contact",     href: `/${lang !== "es" ? lang + "/" : ""}#contact` },
-];
+  { key: "home",         section: "home" },
+  { key: "about",        section: "about" },
+  { key: "experience",   section: "work" },
+  { key: "credentials",  section: "credentials" },
+  { key: "teaching",     section: "teaching" },
+  { key: "services",     section: "services" },
+  { key: "projects",     section: "projects" },
+  { key: "testimonials", section: "testimonials" },
+  { key: "contact",      section: "contact" },
+].map(link => ({
+  ...link,
+  href: `/${lang !== "es" ? lang + "/" : ""}#${link.section}`,
+}));
 ---
 
 <nav
@@ -24,7 +29,7 @@ const navLinks = [
   <div class="container mx-auto px-6 lg:px-10 flex items-center justify-between h-full">
 
     <!-- Logo -->
-    <a href={navLinks[0].href} class="flex items-center gap-3 group">
+    <a href={navLinks[0].href} class="flex items-center gap-3 shrink-0 group">
       <div
         class="w-10 h-10 rounded-full flex items-center justify-center text-black font-display font-bold text-lg
                transition-all duration-200 group-hover:scale-110"
@@ -39,15 +44,11 @@ const navLinks = [
     </a>
 
     <!-- Links desktop -->
-    <div class="hidden md:flex items-center gap-1">
+    <div class="hidden xl:flex items-center gap-0.5">
       {navLinks.map((link, i) => (
         <a
           href={link.href}
-          class={`nav-link px-4 py-2 rounded-full text-sm font-medium font-body transition-all duration-200
-                  ${i === 0
-                    ? 'text-black font-semibold'
-                    : 'text-gray-400 hover:text-white'}`}
-          style={i === 0 ? 'background: var(--accent);' : ''}
+          class={`nav-link whitespace-nowrap px-2 2xl:px-3 py-2 rounded-full text-sm font-medium font-body text-gray-400 hover:text-white transition-all duration-200 ${i === 0 && !alternatePage ? "active-link" : ""}`}
         >
           {t("nav." + link.key)}
         </a>
@@ -55,7 +56,7 @@ const navLinks = [
       <!-- Language toggle -->
       <a
         href={(lang === "es" ? "/en/" : "/") + alternatePage}
-        class="ml-2 w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-body
+        class="ml-1 shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-body
                transition-all duration-200 hover:scale-110"
         style="background: rgba(255,255,255,0.06); border: 1px solid var(--border-icon); color: var(--text-gray);"
         aria-label={t("site.lang_label")}
@@ -69,7 +70,7 @@ const navLinks = [
     <a
       href={lang === "es" ? "/api/cv?lang=es" : "/api/cv?lang=en"}
       download
-      class="hidden md:flex items-center gap-2 px-5 py-2 rounded-full border-2 text-sm font-semibold font-body
+      class="hidden xl:flex shrink-0 items-center gap-2 px-3 2xl:px-5 py-2 rounded-full border-2 text-sm font-semibold font-body
              transition-all duration-200 hover:scale-105"
       style="border-color: var(--accent); color: var(--accent);"
       onmouseover="this.style.background='var(--accent)'; this.style.color='#000';"
@@ -87,9 +88,11 @@ const navLinks = [
     <!-- Hamburger mobile -->
     <button
       id="menu-toggle"
-      class="md:hidden w-10 h-10 rounded-full flex items-center justify-center"
+      class="xl:hidden w-10 h-10 rounded-full flex items-center justify-center"
       style="border: 1px solid var(--border-icon); color: var(--text-gray);"
-      aria-label="Abrir menú"
+      aria-label={t("nav.menu_label")}
+      aria-controls="mobile-menu"
+      aria-expanded="false"
     >
       <i class="fas fa-bars text-sm"></i>
     </button>
@@ -98,7 +101,7 @@ const navLinks = [
   <!-- Menú mobile -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden absolute top-full left-0 w-full py-4 px-6"
+    class="hidden xl:hidden absolute top-full left-0 w-full py-4 px-6 overflow-y-auto max-h-[calc(100dvh-70px)]"
     style="background: rgba(10,10,10,0.97); border-bottom: 1px solid var(--border);"
   >
     <div class="flex flex-col gap-2">
@@ -143,10 +146,16 @@ const navLinks = [
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
-  toggle?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+  toggle?.addEventListener('click', () => {
+    const closed = menu?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!closed));
+  });
 
   // Cerrar menú al hacer clic en un link
   menu?.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => menu.classList.add('hidden'));
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
   });
 </script>

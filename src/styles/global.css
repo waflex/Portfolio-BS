@@ -224,3 +224,5 @@ body::after {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(0,229,160,0.12);
 }
+/* Evita que el encabezado fijo cubra los títulos al navegar por anclas. */
+main section[id] { scroll-margin-top: 88px; }
