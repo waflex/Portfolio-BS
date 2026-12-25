@@ -1,0 +1,192 @@
+[
+  {
+    "title": "Inventory Management",
+    "description": "Web inventory management system built with JavaScript and Express.js on the backend, MySQL as the database and Handlebars for dynamic view rendering. The project follows good code organization and separation-of-concerns practices inspired by Clean Architecture and CQRS.",
+    "image": "/assets/img/Proyectos/inventario.png",
+    "github": "https://github.com/waflex/InventoryManagement",
+    "demo": null,
+    "sort_order": 0,
+    "technologies": [
+      {
+        "name": "ExpressJS",
+        "icon": "devicon-express-original",
+        "color": "text-gray-400"
+      },
+      {
+        "name": "MySQL",
+        "icon": "devicon-mysql-plain",
+        "color": "text-blue-500"
+      },
+      {
+        "name": "Handlebars",
+        "icon": "devicon-handlebars-plain",
+        "color": "text-orange-700"
+      }
+    ]
+  },
+  {
+    "title": "FichaVet",
+    "description": "Veterinary management system for clinical records and patient tracking.",
+    "image": "/assets/img/Proyectos/Ficha-Vet.png",
+    "github": "https://github.com/waflex/Ficha-Vet",
+    "demo": null,
+    "sort_order": 1,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "ExpressJS",
+        "icon": "devicon-express-original",
+        "color": "text-gray-400"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "devicon-mongodb-plain",
+        "color": "text-green-500"
+      },
+      {
+        "name": "Tailwind",
+        "icon": "devicon-tailwindcss-plain",
+        "color": "text-cyan-400"
+      }
+    ]
+  },
+  {
+    "title": "Realweb",
+    "description": "Website developed for \"Real, Sabor y Cocina\", a restaurant located downtown La Serena, Chile.",
+    "image": "/assets/img/Proyectos/realweb.png",
+    "github": "https://github.com/waflex/Realweb",
+    "demo": "https://restaurante-real-dev.netlify.app",
+    "sort_order": 2,
+    "technologies": [
+      {
+        "name": "HTML",
+        "icon": "devicon-html5-plain",
+        "color": "text-orange-600"
+      },
+      {
+        "name": "CSS",
+        "icon": "devicon-css3-plain",
+        "color": "text-blue-500"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "devicon-javascript-plain",
+        "color": "text-yellow-400"
+      }
+    ]
+  },
+  {
+    "title": "Server Admin",
+    "description": "System administration tool for Linux VPS servers.",
+    "image": null,
+    "github": "",
+    "demo": null,
+    "sort_order": 3,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "NestJS",
+        "icon": "devicon-nestjs-plain",
+        "color": "text-red-500"
+      },
+      {
+        "name": "Bash",
+        "icon": "devicon-bash-plain",
+        "color": "text-gray-400"
+      },
+      {
+        "name": "Linux",
+        "icon": "devicon-linux-plain",
+        "color": "text-black"
+      }
+    ]
+  },
+  {
+    "title": "Grading Rubric",
+    "description": "Web application for teachers who use assessment rubrics.",
+    "image": "/assets/img/Proyectos/Rubrica-Notas.png",
+    "github": "https://github.com/waflex/rubrica-nota",
+    "demo": "https://rubrica-nota.vercel.app",
+    "sort_order": 4,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "Firebase",
+        "icon": "devicon-firebase-plain",
+        "color": "text-yellow-500"
+      },
+      {
+        "name": "Tailwind",
+        "icon": "devicon-tailwindcss-plain",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "Vite",
+        "icon": "devicon-vitejs-plain",
+        "color": "text-purple-500"
+      }
+    ]
+  },
+  {
+    "title": "El Tablero",
+    "description": "AI-powered D&D 5e encounter generator.",
+    "image": null,
+    "github": "https://github.com/waflex/el-tablero",
+    "demo": "",
+    "sort_order": 5,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "Vite",
+        "icon": "devicon-vitejs-plain",
+        "color": "text-purple-500"
+      },
+      {
+        "name": "Tailwind",
+        "icon": "devicon-tailwindcss-plain",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "Gemini AI",
+        "icon": "devicon-google-plain",
+        "color": "text-blue-400"
+      },
+      {
+        "name": "OpenRouter",
+        "icon": "fas fa-robot",
+        "color": "text-green-400"
+      }
+    ]
+  },
+  {
+    "title": "Discord Bot",
+    "description": "Discord bot built for user management and server features, fully inspired by a Dungeons & Dragons theme.",
+    "image": "/assets/img/Proyectos/Bot_Discord.png",
+    "github": "https://github.com/waflex/BardoPromedio_Bot",
+    "demo": "https://discord.com/oauth2/authorize?client_id=857348571246624798",
+    "sort_order": 6,
+    "technologies": [
+      {
+        "name": "JavaScript",
+        "icon": "devicon-javascript-plain",
+        "color": "text-yellow-400"
+      }
+    ]
+  }
+]

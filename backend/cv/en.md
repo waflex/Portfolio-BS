@@ -1,36 +1,38 @@
 # Jonathan Rojas Troncoso
 
-**Full Stack Developer**
+**Computer Engineer**
 
 - contacto@jrtdev.cl
 - +56 9 3074 4391
 - La Serena, Chile
-- https://www.jrtdev.cl
+- https://jrtdev.cl
 - GitHub: https://github.com/waflex
 - LinkedIn: https://www.linkedin.com/in/jonathanrojast/
 
 ## Professional Summary
 
-Full Stack Developer with 2+ years of experience in production environments and 5+ years in IT operations, specialized in web applications built with React, Node.js, PHP, MongoDB and MySQL. Proven track record delivering internal platforms and custom solutions for educational institutions and SMBs, with a focus on automation, scalability and maintainability. Active lecturer in higher education with strong technical communication skills and experience working in agile teams. Available immediately.
+Computer Engineer with over five years of experience in IT support and infrastructure, Microsoft services administration, networking and user support. Complementary experience in full-stack web development, automation, Linux server administration and higher education teaching. Microsoft Applied Skills credential in AD DS administration. Available to start two weeks after accepting an offer.
 
 ## Technical Skills
 
 | Area | Technologies |
 |---|---|
+| IT support | Windows, Microsoft 365, MFA, printers, hardware and software troubleshooting, Clonezilla |
+| Networking & infrastructure | TCP/IP, DNS, DHCP, Wi-Fi, structured cabling, Linux, Docker, Nginx |
 | Frontend | React.js, HTML5, CSS3, JavaScript ES6+, Astro, Handlebars |
 | Backend | Node.js, Express.js, PHP, Python |
-| Databases | MongoDB, MySQL |
-| Cloud & platforms | Microsoft Azure (App Services, Identity), Moodle (administration and custom module development) |
+| Databases | MongoDB, MySQL, PostgreSQL |
+| Cloud & platforms | Microsoft Azure (App Services, Identity), AD DS (hands-on credential), Moodle (administration and custom module development) |
 | Tools | Git, GitHub, Postman, Figma, Visual Studio Code, Freshdesk, Jira |
 | Practices | REST APIs, Agile/Scrum, responsive design, process automation |
 
 ## Professional Experience
 
 ### IT Support
-**Instituto Profesional de Chile (IPCHILE)** — La Serena, Chile | Present
+**Instituto Profesional de Chile (IPCHILE)** — La Serena, Chile | August 2026–Present
 - Performed preventive and corrective maintenance on computer equipment, including diagnosis and resolution of hardware and software failures.
 - Prepared, configured and enabled computer labs for academic activities.
-- Managed and tracked technical support tickets, handling incidents and user requests.
+- Managed and tracked technical support tickets in an SLA/KPI environment; assisted with Microsoft 365 access and MFA incidents, escalating to the central team when appropriate.
 - Maintained printers and peripherals and resolved related incidents.
 - Installed, configured and commissioned audio systems for institutional events.
 - Provided technical support to keep the campus technology resources operational.
@@ -49,7 +51,7 @@ Full Stack Developer with 2+ years of experience in production environments and 
 - Built internal Node.js tools to automate administrative processes, reducing the team's operational workload.
 - Administered the Moodle platform and cloud services on Microsoft Azure (App Services, identity management).
 - Optimized technical support workflows with Freshdesk, improving incident response times.
-- Trained 50+ faculty and staff on institutional technology tools, supporting the campus digital transformation.
+- Trained 50+ faculty and staff on institutional technology tools; supervised an intern each summer.
 
 ### Freelance Full Stack Developer
 **Independent Projects** — La Serena, Chile | 2019–Present
@@ -70,24 +72,24 @@ Full Stack Developer with 2+ years of experience in production environments and 
 ## Selected Projects
 
 ### Server Admin
-**Stack:** React, NestJS, Bash, Linux
+**Stack:** React, Vite, Node.js, Express, Linux
 
-System administration tool built for a Linux VPS, designed to assist with task execution, system management and real-time resource usage monitoring (CPU, RAM, disk). It includes game server installation, server and service administration, cron management and other utilities for complete Linux server administration. Created in 2025 and actively maintained.
+Personal Linux VPS administration project designed to avoid using SSH for routine tasks. Includes user and service management, UFW firewall and resource monitoring; explored game server installation as an experiment.
 
 ### FichaVet
 **Stack:** MongoDB, Express, React, Node.js
 
-Academic management and clinical records platform for Veterinary Medicine programs. Includes patient registration, student tracking and report generation modules.
+Clinical records platform prototype designed to support veterinary technician education.
 
 ### Inventory App
 **Stack:** Node.js, Handlebars, MySQL
 
-Institutional asset control system with internal request workflows for staff. Currently in use in a production environment.
+Inventory and asset management system developed for an educational institution's internal needs.
 
-### CK Decora
-**Stack:** Astro
+### Small business website
+**Stack:** HTML, CSS, JavaScript
 
-Corporate website focused on performance (Lighthouse > 90), responsive design and basic SEO.
+Developed and deployed a responsive website and configured its domain and email.
 
 ### Bardopromedio Bot
 **Stack:** JavaScript, Discord.js
@@ -103,8 +105,10 @@ Discord bot for tabletop role-playing (TTRPG) campaigns, with dice commands, cha
 
 ## Certifications
 
+- **Microsoft Applied Skills** — Administer Active Directory Domain Services (AD DS) — December 2026
+
 - **JavaScript Essentials 1** — 40 hours — October 2025 (Cisco Networking Academy)
-- **IT Essentials** — 40 hours — March 2025 (Cisco Networking Academy)
+- **IT Essentials 8** — 40 hours — March 2025 (Cisco Networking Academy)
 - **Diploma in Higher Education Teaching** — 88 hours (AIEP / Instituto Profesional Valle Central)
 
 ## Languages

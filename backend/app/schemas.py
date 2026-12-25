@@ -61,7 +61,7 @@ class ProjectCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=120)
     description: str = Field(..., min_length=1)
     image: str | None = Field(None, max_length=500)
-    github: str = Field(..., max_length=500)
+    github: str = Field("", max_length=500)
     demo: str | None = Field(None, max_length=500)
     technologies: list[TechnologyItem] = Field(default_factory=list)
     sort_order: int = Field(default=0, ge=0)

@@ -16,13 +16,13 @@ const contactInfo = [
     icon: "fa-brands fa-whatsapp",
     labelKey: "",
     value: "+56 9 3074 4391",
-    href: "https://wa.me/56930744391?text=Hola%20quisiera%20consultar%20por%20desarrollo%20web",
+    href: "https://wa.me/56930744391?text=Hola%20quisiera%20consultar%20por%20los%20servicios%20de%20JRT%20Dev",
   },
   {
     icon: "fa-brands fa-linkedin",
     labelKey: "",
     value: "Jonathan Rojas",
-    href: "https://www.linkedin.com/in/jonathanrojast",
+    href: "https://www.linkedin.com/in/jonathanrojast/",
   },
   {
     icon: "fa-brands fa-github",
@@ -197,7 +197,7 @@ const contactInfo = [
               class="font-body text-sm text-center py-3 rounded-xl hidden"
               style="background: rgba(255,45,85,0.12); color: #ff2d55; border: 1px solid rgba(255,45,85,0.3);"
             >
-              {t("contact.error_text")}
+              {t("contact.error_text")} <a href="mailto:contacto@jrtdev.cl" class="underline">contacto@jrtdev.cl</a>
             </p>
           </div>
 
@@ -252,7 +252,7 @@ const contactInfo = [
         body: JSON.stringify(payload),
       });
       formStatus?.classList.remove('hidden');
-      if (res.ok) {
+      if (res.ok && (await res.json()).message) {
         formSuccess?.classList.remove('hidden');
         formError?.classList.add('hidden');
         form.reset();

@@ -1,0 +1,95 @@
+[
+  {
+    "title": "IT Manager",
+    "company": "Instituto Profesional Valle Central, La Serena Campus",
+    "period": "2019 - November 2024",
+    "description": "Management and maintenance of the campus IT infrastructure. Development of web tools to optimize internal processes. Technical support and training for staff and students.",
+    "sort_order": 0,
+    "technologies": [
+      {
+        "name": "JavaScript",
+        "icon": "devicon-javascript-plain",
+        "color": "text-yellow-400"
+      },
+      {
+        "name": "PHP",
+        "icon": "devicon-php-plain",
+        "color": "text-purple-400"
+      },
+      {
+        "name": "MySQL",
+        "icon": "devicon-mysql-plain",
+        "color": "text-blue-500"
+      },
+      {
+        "name": "azure",
+        "icon": "devicon-azure-plain",
+        "color": "text-blue-500"
+      },
+      {
+        "name": "linux",
+        "icon": "devicon-linux-plain",
+        "color": "text-black"
+      },
+      {
+        "name": "moodle",
+        "icon": "fab fa-leanpub",
+        "color": "text-orange-500"
+      },
+      {
+        "name": "git",
+        "icon": "devicon-git-plain",
+        "color": "text-red-500"
+      },
+      {
+        "name": "cisco",
+        "icon": "devicon-cisco-plain",
+        "color": "text-black"
+      }
+    ],
+    "achievements": [
+      "Implemented an inventory system that improved resource management by 30%",
+      "Developed web applications to streamline administrative processes",
+      "Managed network infrastructure and servers"
+    ]
+  },
+  {
+    "title": "Freelance Full Stack Developer",
+    "company": "Independent Projects",
+    "period": "2019 - Present",
+    "description": "Web application and management system development for various clients.",
+    "sort_order": 1,
+    "technologies": [
+      {
+        "name": "React",
+        "icon": "devicon-react-original",
+        "color": "text-cyan-400"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "devicon-mongodb-plain",
+        "color": "text-green-500"
+      },
+      {
+        "name": "Node.js",
+        "icon": "devicon-nodejs-plain",
+        "color": "text-green-500"
+      },
+      {
+        "name": "Express.js",
+        "icon": "devicon-express-original",
+        "color": "text-gray-400"
+      },
+      {
+        "name": "handlebars",
+        "icon": "devicon-handlebars-plain",
+        "color": "text-orange-700"
+      }
+    ],
+    "achievements": [
+      "Developed web applications for government and education sectors",
+      "Implemented tailored solutions for small businesses",
+      "Optimized processes through automation"
+    ]
+  }
+]

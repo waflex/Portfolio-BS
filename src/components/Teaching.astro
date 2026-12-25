@@ -1,5 +1,6 @@
 ---
 import { teachingHistory as fallbackTeaching } from '../data/workHistory';
+import englishFallback from "../data/teaching.en.json";
 import { fetchFromAPI } from "../lib/api";
 import { useTranslation } from "../i18n";
 
@@ -7,7 +8,7 @@ const { lang = "es" } = Astro.props;
 const t = useTranslation(lang);
 
 const apiEndpoint = "/api/teaching" + (lang !== "es" ? "?lang=" + lang : "");
-const teachingHistory = await fetchFromAPI(apiEndpoint, fallbackTeaching);
+const teachingHistory = await fetchFromAPI(apiEndpoint, lang === "en" ? englishFallback : fallbackTeaching);
 ---
 
 <section id="teaching" class="py-24" style="background-color: #0a0a0a;">

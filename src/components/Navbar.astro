@@ -4,12 +4,13 @@ import { useTranslation } from "../i18n";
 const { lang = "es" } = Astro.props;
 const t = useTranslation(lang);
 
+const alternatePage = Astro.url.pathname.includes("/testimonials") ? "testimonials/" : "";
 const navLinks = [
   { key: "home",        href: `/${lang !== "es" ? lang + "/" : ""}#home` },
   { key: "about",       href: `/${lang !== "es" ? lang + "/" : ""}#about` },
   { key: "projects",    href: `/${lang !== "es" ? lang + "/" : ""}#projects` },
   { key: "experience",  href: `/${lang !== "es" ? lang + "/" : ""}#work` },
-  { key: "teaching",    href: `/${lang !== "es" ? lang + "/" : ""}#teaching` },
+  { key: "services",    href: `/${lang !== "es" ? lang + "/" : ""}#services` },
   { key: "testimonials",href: `/${lang !== "es" ? lang + "/" : ""}#testimonials` },
   { key: "contact",     href: `/${lang !== "es" ? lang + "/" : ""}#contact` },
 ];
@@ -23,7 +24,7 @@ const navLinks = [
   <div class="container mx-auto px-6 lg:px-10 flex items-center justify-between h-full">
 
     <!-- Logo -->
-    <a href="/#home" class="flex items-center gap-3 group">
+    <a href={navLinks[0].href} class="flex items-center gap-3 group">
       <div
         class="w-10 h-10 rounded-full flex items-center justify-center text-black font-display font-bold text-lg
                transition-all duration-200 group-hover:scale-110"
@@ -53,7 +54,7 @@ const navLinks = [
       ))}
       <!-- Language toggle -->
       <a
-        href={lang === "es" ? "/en/" : "/"}
+        href={(lang === "es" ? "/en/" : "/") + alternatePage}
         class="ml-2 w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-body
                transition-all duration-200 hover:scale-110"
         style="background: rgba(255,255,255,0.06); border: 1px solid var(--border-icon); color: var(--text-gray);"
@@ -113,7 +114,7 @@ const navLinks = [
       ))}
       <!-- Language toggle mobile -->
       <a
-        href={lang === "es" ? "/en/" : "/"}
+        href={(lang === "es" ? "/en/" : "/") + alternatePage}
         class="py-3 px-4 rounded-xl text-sm font-semibold font-body text-center"
         style="background: rgba(255,255,255,0.06); border: 1px solid var(--border-icon); color: var(--text-gray);"
       >

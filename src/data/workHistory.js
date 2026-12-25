@@ -56,7 +56,7 @@ export const workHistory = [
   {
     title: "Desarrollador Full Stack Freelance",
     company: "Proyectos Independientes",
-    period: "2018 - Presente",
+    period: "2019 - Presente",
     description:
       "Desarrollo de aplicaciones web y sistemas de gestión para diversos clientes, utilizando tecnologías modernas como React, .NET y arquitecturas REST.",
     technologies: [

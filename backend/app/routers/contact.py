@@ -27,11 +27,8 @@ async def send_contact(payload: ContactMessage):
     smtp_pass = os.getenv("SMTP_PASS", "")
     notify_to = os.getenv("CONTACT_EMAIL", "contacto@jrtdev.cl")
 
-    # Si no hay SMTP configurado, solo registramos
-    if not smtp_host or not smtp_user:
-        print(f"[contact] Sin SMTP configurado. Mensaje de {payload.name} "
-              f"<{payload.email}>: {payload.message[:60]}...")
-        return {"message": "Mensaje recibido. Gracias por contactarme."}
+    if not all((smtp_host, smtp_user, smtp_pass, notify_to)):
+        raise HTTPException(status_code=503, detail="Correo no disponible. Escribe a contacto@jrtdev.cl.")
 
     # Construir correo
     msg = EmailMessage()
@@ -55,7 +52,7 @@ Mensaje:
     # Enviar
     try:
         context = ssl.create_default_context()
-        with smtplib.SMTP(smtp_host, smtp_port) as server:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
             server.ehlo()
             server.starttls(context=context)
             server.ehlo()

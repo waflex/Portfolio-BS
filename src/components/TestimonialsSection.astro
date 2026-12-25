@@ -21,6 +21,7 @@ const t = useTranslation(lang);
     </div>
 
     <!-- Grid de testimonios (se carga via JS) -->
+    <p id="review-average" class="text-center mb-6 text-white" hidden></p>
     <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[200px]">
       <div class="col-span-full flex items-center justify-center">
         <div class="flex items-center gap-3 font-body text-sm" style="color: var(--text-muted);">
@@ -58,6 +59,14 @@ const t = useTranslation(lang);
       const res = await fetch(`${API_BASE}/api/testimonials`);
       if (!res.ok) throw new Error("Error al cargar");
       const data = await res.json();
+
+      const summary = document.getElementById("review-average");
+      if (summary && data.length >= 5 && data.every(r => Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5)) {
+        const average = data.reduce((sum, r) => sum + r.rating, 0) / data.length;
+        summary.textContent = average.toLocaleString(lang, { maximumFractionDigits: 1 }) +
+          " / 5 · " + data.length + (lang === "es" ? " reseñas" : " reviews");
+        summary.hidden = false;
+      }
 
       if (data.length === 0) {
         grid.innerHTML = `

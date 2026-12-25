@@ -88,9 +88,11 @@ El script hace, en orden:
 2. `git pull` de `main`.
 3. `docker compose build api && docker compose up -d`.
 4. Espera `GET /api/health`.
-5. `migrate.py` y `seed.py` (idempotentes).
-6. `pnpm install --frozen-lockfile && pnpm build` (con la API arriba, para que el contenido venga de la BD).
+5. `migrate.py`. La publicación no inserta ejemplos. En instalaciones nuevas, carga el contenido desde el admin antes de publicar.
+6. `pnpm install --frozen-lockfile && REQUIRE_CONTENT_API=1 pnpm build` (con la API arriba, para que el contenido venga de la BD).
 7. Publica `dist/` en `/var/www/jrtdev.cl`.
+
+Antes de la primera publicación con estos cambios, comprueba desde el admin que la experiencia actual en IPCHILE esté registrada en español e inglés, junto al resto de contenido existente. El build de producción lee la base de datos real; no añade entradas de ejemplo si faltan. No es necesario resembrar ni borrar los datos.
 
 ## 5. Verificación
 
@@ -122,7 +124,7 @@ El CV se genera al vuelo con ReportLab:
 - Si la API está caída, nginx sirve el PDF estático (`/assets/files/CVJRES.pdf` o `CVJREN.pdf`) mediante `error_page` para `/api/cv`.
 - La imagen del backend instala `fonts-liberation` para el diseño del PDF.
 
-Para cambiar el CV: edita el Markdown, ejecuta `./deploy.sh` y verifica:
+Para cambiar el CV: edita los Markdown canónicos en `backend/cv/`, regenera los PDFs en `backend/cv/fallback/` y sincroniza ambos idiomas con sus copias públicas (`public/assets/files/CVJRES.pdf`, `CVJREN.pdf` y los Markdown correspondientes). Así nginx no servirá un CV antiguo si la API está fuera de servicio. Ejecuta `./deploy.sh` y verifica:
 
 ```bash
 docker exec jrtdev-testimonials-api python -m pytest tests/test_cv.py -q

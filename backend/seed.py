@@ -60,7 +60,7 @@ PROJECTS_DATA = [
         "title": "Server Admin",
         "description": "Herramienta de administración de sistemas para VPS Linux.",
         "image": None,
-        "github": "https://github.com/waflex/Server_Admin",
+        "github": "",
         "demo": None,
         "sort_order": 3,
         "technologies": [
@@ -89,7 +89,7 @@ PROJECTS_DATA = [
         "description": "Generador de encuentros de D&D 5e con inteligencia artificial.",
         "image": None,
         "github": "https://github.com/waflex/el-tablero",
-        "demo": "https://el-tablero-guwcfbqwg-waflexs-projects.vercel.app",
+        "demo": "",
         "sort_order": 5,
         "technologies": [
             {"name": "React", "icon": "devicon-react-original", "color": "text-cyan-400"},
@@ -140,7 +140,7 @@ WORK_DATA = [
     {
         "title": "Desarrollador Full Stack Freelance",
         "company": "Proyectos Independientes",
-        "period": "2018 - Presente",
+        "period": "2019 - Presente",
         "description": "Desarrollo de aplicaciones web y sistemas de gestión para diversos clientes.",
         "sort_order": 1,
         "technologies": [
