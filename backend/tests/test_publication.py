@@ -30,3 +30,21 @@ async def test_contact_requires_mail_acceptance(client, monkeypatch):
         send.side_effect = None
         assert (await client.post("/api/contact", json=payload)).status_code == 200
         assert send.call_count == 2
+
+
+def test_nginx_cv_fallback_matches_api_fallback():
+    """Nginx serves the same CV if the API itself is unavailable."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    if not (root / "public").is_dir() and not (root / "package.json").is_file():
+        import pytest
+        pytest.skip("Frontend no disponible en la imagen aislada del backend")
+    public = root / "public" / "assets" / "files"
+    canonical = root / "backend" / "cv"
+    for lang, suffix in (("es", "ES"), ("en", "EN")):
+        assert (public / f"CVJR{suffix}.pdf").read_bytes() == (
+            canonical / "fallback" / f"{lang}.pdf"
+        ).read_bytes()
+        assert (public / f"CV{suffix}-Jonathan Rojas Troncoso.md").read_bytes() == (
+            canonical / f"{lang}.md"
+        ).read_bytes()
