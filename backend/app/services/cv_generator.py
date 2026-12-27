@@ -603,7 +603,7 @@ def render_cv(data: CVData, lang: str) -> bytes:
         story.append(Spacer(1, 6))
         # Si queda muy poco espacio, mejor empezar la sección en la página
         # siguiente que dejar el título huérfano al pie.
-        story.append(CondPageBreak(60))
+        story.append(CondPageBreak(125 if section.title in {"Experiencia Docente", "Teaching Experience"} else 60))
         story.extend(_section_flowables(section, styles, width))
 
     # Un spacer final que no cabe crea una página en blanco.

@@ -127,95 +127,85 @@ PROJECTS_EN = [
     },
 ]
 
-WORK_EN = [
-    {
-        "title": "IT Manager",
-        "company": "Instituto Profesional Valle Central, La Serena Campus",
-        "period": "2019 - November 2024",
-        "description": (
-            "Management and maintenance of the campus IT infrastructure. "
-            "Development of web tools to optimize internal processes. Technical "
-            "support and training for staff and students."
-        ),
-        "sort_order": 0,
-        "technologies": [
-            {"name": "JavaScript", "icon": "devicon-javascript-plain", "color": "text-yellow-400"},
-            {"name": "PHP", "icon": "devicon-php-plain", "color": "text-purple-400"},
-            {"name": "MySQL", "icon": "devicon-mysql-plain", "color": "text-blue-500"},
-            {"name": "azure", "icon": "devicon-azure-plain", "color": "text-blue-500"},
-            {"name": "linux", "icon": "devicon-linux-plain", "color": "text-black"},
-            {"name": "moodle", "icon": "fab fa-leanpub", "color": "text-orange-500"},
-            {"name": "git", "icon": "devicon-git-plain", "color": "text-red-500"},
-            {"name": "cisco", "icon": "devicon-cisco-plain", "color": "text-black"},
-        ],
-        "achievements": [
-            "Implemented an inventory system that improved resource management by 30%",
-            "Developed web applications to streamline administrative processes",
-            "Managed network infrastructure and servers",
-        ],
-    },
-    {
-        "title": "Freelance Full Stack Developer",
-        "company": "Independent Projects",
-        "period": "2019 - Present",
-        "description": "Web application and management system development for various clients.",
-        "sort_order": 1,
-        "technologies": [
-            {"name": "React", "icon": "devicon-react-original", "color": "text-cyan-400"},
-            {"name": "MongoDB", "icon": "devicon-mongodb-plain", "color": "text-green-500"},
-            {"name": "Node.js", "icon": "devicon-nodejs-plain", "color": "text-green-500"},
-            {"name": "Express.js", "icon": "devicon-express-original", "color": "text-gray-400"},
-            {"name": "handlebars", "icon": "devicon-handlebars-plain", "color": "text-orange-700"},
-        ],
-        "achievements": [
-            "Developed web applications for government and education sectors",
-            "Implemented tailored solutions for small businesses",
-            "Optimized processes through automation",
-        ],
-    },
-]
+WORK_EN = [{'title': 'IT Support Technician',
+  'company': 'Instituto Profesional de Chile (IPCHILE) — La Serena Campus',
+  'period': 'August 2026 - Present',
+  'description': 'Technical support for students, teaching and administrative staff, equipment maintenance '
+                 'and continuity of campus IT services.',
+  'technologies': [{'name': 'Windows', 'icon': 'fab fa-windows', 'color': 'text-blue-400'},
+                   {'name': 'Microsoft 365', 'icon': 'fab fa-microsoft', 'color': 'text-orange-400'},
+                   {'name': 'AD DS', 'icon': 'fas fa-sitemap', 'color': 'text-green-400'},
+                   {'name': 'Networking', 'icon': 'fas fa-network-wired', 'color': 'text-cyan-400'}],
+  'achievements': ['Diagnose and resolve hardware, software, printer and peripheral issues.',
+                   'Prepare computer labs for academic activities.',
+                   'Manage and track support tickets; assist with Microsoft 365 access issues, escalating '
+                   'when appropriate.',
+                   'Provide technical support for institutional event audio systems.'],
+  'sort_order': 0,
+  'active': True},
+ {'title': 'Freelance Full Stack Developer',
+  'company': 'Independent Projects',
+  'period': '2019 - Present',
+  'description': 'Web application and management system development for various clients.',
+  'technologies': [{'name': 'React', 'icon': 'devicon-react-original', 'color': 'text-cyan-400'},
+                   {'name': 'MongoDB', 'icon': 'devicon-mongodb-plain', 'color': 'text-green-500'},
+                   {'name': 'Node.js', 'icon': 'devicon-nodejs-plain', 'color': 'text-green-500'},
+                   {'name': 'Express.js', 'icon': 'devicon-express-original', 'color': 'text-gray-400'},
+                   {'name': 'handlebars', 'icon': 'devicon-handlebars-plain', 'color': 'text-orange-700'}],
+  'achievements': ['Developed web applications for government and education sectors',
+                   'Implemented tailored solutions for small businesses',
+                   'Optimized processes through automation'],
+  'sort_order': 1,
+  'active': True},
+ {'title': 'Web Administrator / Moodle Specialist',
+  'company': 'Preuniversitario Impulso Educa',
+  'period': 'March - July 2025',
+  'description': 'Set up and configured the Moodle educational platform from scratch.',
+  'technologies': [{'name': 'Moodle', 'icon': 'fab fa-leanpub', 'color': 'text-orange-500'},
+                   {'name': 'PHP', 'icon': 'devicon-php-plain', 'color': 'text-purple-400'},
+                   {'name': 'MySQL', 'icon': 'devicon-mysql-plain', 'color': 'text-blue-500'}],
+  'sort_order': 2,
+  'active': True,
+  'achievements': ["Developed custom PHP modules that extended Moodle's native features",
+                   'Trained staff on the platform, achieving full adoption without external support',
+                   'Advised the leadership team on technology strategy and digital process improvements']},
+ {'title': 'IT Manager',
+  'company': 'Instituto Profesional Valle Central, La Serena Campus',
+  'period': '2019 - November 2024',
+  'description': 'Responsible for campus IT infrastructure, networking, inventory and operational continuity '
+                 'at the La Serena campus.',
+  'technologies': [{'name': 'JavaScript', 'icon': 'devicon-javascript-plain', 'color': 'text-yellow-400'},
+                   {'name': 'PHP', 'icon': 'devicon-php-plain', 'color': 'text-purple-400'},
+                   {'name': 'MySQL', 'icon': 'devicon-mysql-plain', 'color': 'text-blue-500'},
+                   {'name': 'azure', 'icon': 'devicon-azure-plain', 'color': 'text-blue-500'},
+                   {'name': 'linux', 'icon': 'devicon-linux-plain', 'color': 'text-black'},
+                   {'name': 'moodle', 'icon': 'fab fa-leanpub', 'color': 'text-orange-500'},
+                   {'name': 'git', 'icon': 'devicon-git-plain', 'color': 'text-red-500'},
+                   {'name': 'cisco', 'icon': 'devicon-cisco-plain', 'color': 'text-black'}],
+  'achievements': ['Implemented an inventory system that improved resource management by 30%',
+                   'Developed web applications to streamline administrative processes',
+                   'Managed network infrastructure and servers',
+                   'Coordinated structured cabling renewal and maintained continuity during internet outages '
+                   'with backup connectivity and VPN assistance.'],
+  'sort_order': 3,
+  'active': True}]
 
-TEACHING_EN = [
-    {
-        "title": "Lecturer",
-        "company": "Professional Institutes",
-        "period": "2023 - Present",
-        "description": (
-            "Teaching computer science and web development courses focused on "
-            "modern technologies and agile methodologies."
-        ),
-        "sort_order": 0,
-        "technologies": [
-            {"name": "React", "icon": "devicon-react-original", "color": "text-cyan-400"},
-            {"name": "Node.js", "icon": "devicon-nodejs-plain", "color": "text-green-500"},
-            {"name": "php", "icon": "devicon-php-plain", "color": "text-purple-400"},
-            {"name": "MySQL", "icon": "devicon-mysql-plain", "color": "text-blue-500"},
-        ],
-        "activities": [
-            "Developed teaching material adapted to current market needs",
-            "Taught at educational institutions such as IPCHILE, AIEP and Valle Central",
-            "Applied project-based teaching methodologies",
-            "Provided one-on-one mentoring for students on their final projects",
-        ],
-    },
-    {
-        "title": "Web Administrator / Moodle Specialist",
-        "company": "Preuniversitario Impulso Educa",
-        "period": "2025",
-        "description": "Set up and configured the Moodle educational platform from scratch.",
-        "sort_order": 1,
-        "technologies": [
-            {"name": "Moodle", "icon": "fab fa-leanpub", "color": "text-orange-500"},
-            {"name": "PHP", "icon": "devicon-php-plain", "color": "text-purple-400"},
-            {"name": "MySQL", "icon": "devicon-mysql-plain", "color": "text-blue-500"},
-        ],
-        "activities": [
-            "Developed custom PHP modules that extended Moodle's native features",
-            "Trained staff on the platform, achieving full adoption without external support",
-            "Advised the leadership team on technology strategy and digital process improvements",
-        ],
-    },
-]
+TEACHING_EN = [{'title': 'Lecturer',
+  'company': 'Professional Institutes',
+  'period': '2023 - July 2026',
+  'description': 'Higher education teaching in computing, programming and information and communication '
+                 'technologies (ICT).',
+  'technologies': [{'name': 'React', 'icon': 'devicon-react-original', 'color': 'text-cyan-400'},
+                   {'name': 'Node.js', 'icon': 'devicon-nodejs-plain', 'color': 'text-green-500'},
+                   {'name': 'php', 'icon': 'devicon-php-plain', 'color': 'text-purple-400'},
+                   {'name': 'MySQL', 'icon': 'devicon-mysql-plain', 'color': 'text-blue-500'}],
+  'activities': ['IPCHILE (March 2025 – July 2026): computing and ICT teaching.',
+                 'AIEP (March 2025 – May 2026): Internet Applications, Systems Analysis and Online Tools '
+                 'workshops.',
+                 'IP Valle Central (2023–2025): ICT for Veterinary and Nursing programs.',
+                 'Designed teaching materials, guides and assessments; supported student projects.'],
+  'sort_order': 0,
+  'active': True}]
 
 
 async def exists(session, model) -> bool:

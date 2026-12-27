@@ -11,13 +11,13 @@
 
 ## Professional Summary
 
-Computer Engineer with over five years of experience in IT support and infrastructure, Microsoft services administration, networking and user support. Complementary experience in full-stack web development, automation, Linux server administration and higher education teaching. Microsoft Applied Skills credential in AD DS administration. Available to start two weeks after accepting an offer.
+Computer Engineer with over five years of experience in IT support and infrastructure, Microsoft services administration, networking and user support. Complementary experience in full-stack web development, automation, Linux server administration and higher education teaching. Available to start two weeks after accepting an offer.
 
 ## Technical Skills
 
 | Area | Technologies |
 |---|---|
-| IT support | Windows, Microsoft 365, MFA, printers, hardware and software troubleshooting, Clonezilla |
+| IT support | Windows, Microsoft 365, AD DS, printers, hardware and software troubleshooting, Clonezilla |
 | Networking & infrastructure | TCP/IP, DNS, DHCP, Wi-Fi, structured cabling, Linux, Docker, Nginx |
 | Frontend | React.js, HTML5, CSS3, JavaScript ES6+, Astro, Handlebars |
 | Backend | Node.js, Express.js, PHP, Python |
@@ -30,43 +30,38 @@ Computer Engineer with over five years of experience in IT support and infrastru
 
 ### IT Support
 **Instituto Profesional de Chile (IPCHILE)** — La Serena, Chile | August 2026–Present
-- Performed preventive and corrective maintenance on computer equipment, including diagnosis and resolution of hardware and software failures.
-- Prepared, configured and enabled computer labs for academic activities.
-- Managed and tracked technical support tickets in an SLA/KPI environment; assisted with Microsoft 365 access and MFA incidents, escalating to the central team when appropriate.
-- Maintained printers and peripherals and resolved related incidents.
-- Installed, configured and commissioned audio systems for institutional events.
-- Provided technical support to keep the campus technology resources operational.
-
-### Web Administrator / Moodle Specialist
-**Preuniversitario Impulso Educa** — Remote | 2025
-- Set up and configured the Moodle learning platform from scratch, covering all academic requirements of the pre-university institution.
-- Developed custom PHP modules that extended Moodle's native functionality, reducing manual work for the teaching team.
-- Trained staff on the platform, achieving full adoption without external support.
-- Advised the leadership team on technology strategy and digital process improvements.
-
-### IT Manager — La Serena Campus
-**Instituto Profesional Valle Central** — La Serena, Chile | 2019–2024
-- Managed the campus's entire technology infrastructure: inventory, equipment maintenance, networking and connectivity for a community of 300+ faculty, staff and students.
-- Led the campus structured cabling reimplementation, significantly improving network stability and speed.
-- Built internal Node.js tools to automate administrative processes, reducing the team's operational workload.
-- Administered the Moodle platform and cloud services on Microsoft Azure (App Services, identity management).
-- Optimized technical support workflows with Freshdesk, improving incident response times.
-- Trained 50+ faculty and staff on institutional technology tools; supervised an intern each summer.
+- Diagnosed and resolved hardware, software, printer and peripheral issues; maintained IT resources and continuity.
+- Managed and tracked technical support tickets in an SLA/KPI environment; assisted with Microsoft 365 access incidents, escalating to the central team when appropriate.
+- Installed and configured audio systems and technical resources for institutional activities.
 
 ### Freelance Full Stack Developer
 **Independent Projects** — La Serena, Chile | 2019–Present
-- Designed and developed complete web applications (frontend and backend) for SMBs and educational institutions, from requirements gathering through deployment.
+- Developed web solutions for SMBs and educational institutions, from requirements through deployment.
 - Implemented MERN and MVC architectures with Node.js and MySQL, ensuring code scalability and maintainability.
-- Worked with clients to define interfaces and user experience using Figma.
-- Delivered solutions with reusable components and technical documentation to support future maintenance.
+- Interface design using Figma, technical documentation and solution maintenance.
+
+### Web Administrator / Moodle Specialist
+**Preuniversitario Impulso Educa** — Remote | March–July 2025
+- Implemented and configured Moodle from scratch; developed custom PHP modules.
+- Trained staff on platform use and operation.
+- Advised the leadership team on technology strategy and digital process improvements.
+
+### IT Manager — La Serena Campus
+**Instituto Profesional Valle Central** — La Serena, Chile | 2019–November 2024
+- Managed the campus's entire technology infrastructure: inventory, equipment maintenance, networking and connectivity for a community of 300+ faculty, staff and students.
+- Coordinated campus structured cabling renewal and maintained continuity during internet outages using a backup connection and assisting users with VPN access.
+- Built internal Node.js tools to automate administrative processes, reducing the team's operational workload.
+- Administered the Moodle platform and cloud services on Microsoft Azure (App Services, identity management).
+- Organized technical support workflows with Freshdesk, prioritizing and tracking incidents.
+- Trained faculty and staff on institutional technology tools.
 
 ## Teaching Experience
 
 ### Lecturer in Computer Science and Programming
-**Higher Education Institutions** — La Serena, Chile | 2023–Present
-- **AIEP La Serena:** Lecturer in the Programmer Analyst program, teaching programming and software development courses.
-- **IPCHILE:** Lecturer for "Hardware and Software Fundamentals", "Information Systems Design" and "Web Development" in the Computer Engineering program.
-- **Instituto Profesional Valle Central:** Lecturer for "Information and Communication Technologies (ICT)" in the Veterinary Technician program.
+**Higher Education Institutions** — La Serena, Chile | 2023–July 2026
+- **IPCHILE (March 2025–July 2026):** Lecturer for "Hardware and Software Fundamentals", "Information Systems Design" and "Web Development" in the Computer Engineering program.
+- **AIEP La Serena (March 2025–May 2026):** Internet Applications Workshop, Systems Analysis Workshop and Online Tools Workshop.
+- **Instituto Profesional Valle Central (2023–2025):** Lecturer in Information and Communication Technologies (ICT) for Veterinary and Nursing programs.
 - Designed teaching materials, practical guides and assessments; mentored students on their final projects.
 
 ## Selected Projects

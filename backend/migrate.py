@@ -3,7 +3,8 @@ Migración: agrega columnas faltantes a tablas existentes.
 Se ejecuta automáticamente desde deploy.sh antes del seed.
 """
 import asyncio
-from app.database import engine
+from app.database import engine, async_session
+from sync_profile import sync_profile
 from sqlalchemy import text
 
 
@@ -22,6 +23,9 @@ async def run():
         for sql in MIGRATIONS:
             print(f"  🗄️  {sql[:60]}...")
             await conn.execute(text(sql))
+    async with async_session() as session, session.begin():
+        if await sync_profile(session):
+            print("  ✅ Experiencia y docencia sincronizadas")
     print("  ✅ Migraciones aplicadas")
 
 
