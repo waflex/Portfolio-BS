@@ -44,14 +44,14 @@ function projectCards(rows, lang, fallback) {
     [/rúbrica|grading rubric/i, es ? "Para evitar cálculos manuales, la aplicación convierte criterios de evaluación en notas de la escala chilena." : "To avoid manual calculations, the app converts rubric scores into grades on the Chilean scale."],
     [/realweb|real, sabor/i, es ? "Real, Sabor y Cocina necesitaba mostrar su oferta en línea. La web reunió carta y servicios para consultarlos desde el móvil." : "Real, Sabor y Cocina needed an online presence. The website brought its menu and services together for mobile visitors."],
     [/server admin/i, es ? "Para detectar sobrecargas en un VPS Linux, el panel reúne CPU, memoria y disco en una sola vista." : "To spot overload on a Linux VPS, the dashboard shows CPU, memory and disk usage together."],
-    [/inventor|inventario/i, es ? "Caso histórico · Valle Central" : "Past project · Valle Central"],
+    [/inventor|inventario/i, es ? "Abastecimiento interno" : "Internal supply management"],
     [/ficha.?vet/i, es ? "Prototipo veterinario" : "Veterinary prototype"],
   ];
   const projects = rows.map(row => {
     const i = cases.findIndex(([pattern]) => pattern.test(row.title));
     return { ...row, summary: cases[i]?.[1], server: i === 2,
       github: /github.com\/waflex\/Server_Admin\/?$/i.test(row.github) ? "" : webUrl(row.github),
-      demo: [3, 4].includes(i) || /el-tablero-guwcfbqwg|discord.com\/oauth2/i.test(row.demo) ? "" : webUrl(row.demo),
+      demo: /el-tablero-guwcfbqwg|discord.com\/oauth2/i.test(row.demo) ? "" : webUrl(row.demo),
       image: webUrl(row.image, true), order: i < 0 ? cases.length : i };
   });
   if (fallback) projects.sort((a, b) => a.order - b.order);
